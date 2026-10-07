@@ -1,0 +1,6 @@
+# Source and notes stay out of the deployment
+**/build.py
+**/OUTLINE.md
+**/*.md
+tools/
+node_modules/

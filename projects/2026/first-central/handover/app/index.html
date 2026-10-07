@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Picnic &amp; Motivo — App handover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+  /* Deck-level tweaks only. Shared styles live in deck.css (copied unchanged). */
+  .agenda--compact .agenda-item{padding-block:var(--space-2)}
+  .case .body-text{margin-top:var(--space-2)}
+  .table--dense table.grid td,.table--dense table.grid th{padding-block:10px}
+  .agenda-item .col-title{font-size:19px}
+  .coral{color:var(--coral)}
+  a.link{color:var(--coral);text-decoration:none}
+  a.link:hover{text-decoration:underline}
+  .metrics--ink .metric .value{color:var(--ink)}
+  .slide[data-layout="team"] .content{display:flex;align-items:center;padding-bottom:var(--space-6)}
+  .contacts{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
+  .contact-person .capsule{width:120px;height:169px;border-radius:169px;overflow:hidden;margin-bottom:var(--space-3)}
+  .contact-person .capsule img{width:100%;height:100%;object-fit:cover;display:block}
+  .contact-name{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:-.005em;line-height:1.2;margin-bottom:var(--space-1)}
+  .contact-email{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<!-- Picnic & Motivo app handover for 1st Central. Built on theshoreditchway/skills/hoxton-slides.
+     Edit this file only. deck.css, logo.js and deck.js are copied from the library unchanged.
+     Copy source and status: OUTLINE.md. Presenter notes sit in <aside class="notes"> per slide (press N). -->
+
+
+<section data-layout="cover" class="slide slide--dark" data-section="Cover" data-footer="off">
+  <div class="logo" data-logo></div>
+  <div class="cover">
+    <h1>Picnic &amp; Motivo<br>App handover</h1>
+    <p class="deck-sub">How the apps work, and how you run them from here.</p>
+    <p class="deck-sub" style="margin-top:40px;font-size:14px">27 September 2026</p>
+  </div>
+  <aside class="notes"><ul><li>This is the first of three handover sessions. Today covers how the apps work day to day: changes, push, releases and upkeep.</li><li>The build and repository detail, and the credentials, each get their own session.</li></ul></aside>
+</section>
+
+<section data-layout="agenda" class="slide slide--light" data-section="Agenda">
+  <div class="logo" data-logo></div>
+  <h2>Contents</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:32px">
+    <div class="agenda agenda--compact">
+      <div class="agenda-item"><div class="num">01.</div><div class="col-title">The apps</div><div class="body-text">Scope, versions and architecture of the apps</div></div>
+      <div class="agenda-item"><div class="num">02.</div><div class="col-title">Change management</div><div class="body-text">Changes that require a new store submission</div></div>
+      <div class="agenda-item"><div class="num">03.</div><div class="col-title">Push notifications</div><div class="body-text">Sending broadcast notifications through Firebase</div></div>
+      <div class="agenda-item"><div class="num">04.</div><div class="col-title">Release management</div><div class="body-text">Submitting and releasing on the App Store and Google Play</div></div>
+      <div class="agenda-item"><div class="num">05.</div><div class="col-title">Maintenance</div><div class="body-text">Ongoing checks, upgrades and renewals</div></div>
+      <div class="agenda-item"><div class="num">06.</div><div class="col-title">Known issues</div><div class="body-text">Issues identified during delivery and how to diagnose them</div></div>
+      <div class="agenda-item"><div class="num">07.</div><div class="col-title">Closure</div><div class="body-text">Outstanding actions before final handover</div></div>
+    </div>
+  </div>
+
+</section>
+
+<section data-layout="divider" class="slide slide--dark" data-section="The apps" data-title="01. The apps">
+  <div class="logo" data-logo></div>
+  <div class="divider">
+    <div class="divider-num">01.</div>
+    <h1>The apps</h1>
+    <p class="deck-sub">Scope, versions and architecture of the apps</p>
+  </div>
+</section>
+
+<section data-layout="table" class="slide slide--light" data-section="The apps">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">01.</span>Apps delivered</h2>
+  <div class="rule"></div>
+  <p class="lede">We built both apps from one shared codebase. Each app has its own settings and its own store builds.</p>
+  <div class="content" style="margin-top:48px">
+    <table class="grid">
+      <thead><tr><th>App</th><th>Platform</th><th>Version</th><th>Build</th></tr></thead>
+      <tbody>
+        <tr><td>Picnic</td><td>iOS</td><td>1.0</td><td>Build 6</td></tr>
+        <tr><td>Picnic</td><td>Android</td><td>1.0</td><td>Version code 3</td></tr>
+        <tr><td>Motivo</td><td>iOS</td><td>1.0</td><td>Build 15</td></tr>
+        <tr><td>Motivo</td><td>Android</td><td>1.0</td><td>Version code 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="notes"><ul><li>These are the versions at handover.</li><li>Motivo is live on both stores. Picnic is in progress: Google has approved the Android app, and we expect Apple to approve the iOS app this week. It's on the open items list at the end.</li></ul></aside>
+</section>
+
+<section data-layout="compare" class="slide slide--light" data-section="The apps">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">01.</span>What's in scope</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="compare">
+      <div class="col">
+        <div class="col-head">What we're handing over</div>
+        <div class="group"><ul class="marks"><li><span class="m">+</span><span>The Picnic and Motivo apps, on iOS and Android</span></li><li><span class="m">+</span><span>The app shell and the phone features it adds</span></li><li><span class="m">+</span><span>How to release, send push and keep the apps up to date</span></li></ul></div>
+      </div>
+      <div class="col">
+        <div class="col-head">What we're not</div>
+        <div class="group"><ul class="marks neg"><li><span class="m">&mdash;</span><span>The Picnic and Motivo websites the apps load</span></li><li><span class="m">&mdash;</span><span>The APIs and backend behind them</span></li><li><span class="m">&mdash;</span><span>The repository and CI/CD setup after handover (that's yours)</span></li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>The apps are a shell around the existing web apps. Whoever runs the web apps today keeps running them.</li><li>Once we hand over, you set up and own the repository and CI/CD.</li></ul></aside>
+</section>
+
+<section data-layout="rows" class="slide slide--light" data-section="The apps">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">01.</span>Handover documents</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="rows">
+      <div class="row"><div class="num">01</div><div class="body-title">Handover &amp; Operations</div><div class="body-text">The document we're going through today, covering how the apps work and how you change, release and look after them.</div></div>
+      <div class="row"><div class="num">02</div><div class="body-title">Build &amp; Repository</div><div class="body-text">The codebase, builds, signing and release, for your engineers.</div></div>
+      <div class="row"><div class="num">03</div><div class="body-title">Credentials &amp; Assets</div><div class="body-text">Every login and key we hold, who has it and when it expires.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>When I say "Document 2" or "Document 3" today, it means one of these. We go through each in its own session.</li></ul></aside>
+</section>
+
+<section data-layout="statement" class="slide slide--dark" data-section="The apps" data-title="01. The big picture">
+  <div class="logo" data-logo></div>
+  <div class="statement">
+    <span class="eyebrow">01. The big picture</span>
+    <p>Both apps run on the same codebase, and most of what customers see comes straight from the <span class="coral">Picnic and Motivo websites</span>.</p>
+  </div>
+  <aside class="notes"><ul><li>If there's one thing to take away from today, it's that most changes happen on the website, so most of them don't need an app release.</li></ul></aside>
+</section>
+
+<section data-layout="rows" class="slide slide--light" data-section="The apps">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">01.</span>How it's built</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="rows">
+      <div class="row"><div class="num">01</div><div class="body-title">An app shell</div><div class="body-text">We built Picnic and Motivo with Capacitor. Each app is a native shell that loads its website.</div></div>
+      <div class="row"><div class="num">02</div><div class="body-title">One codebase</div><div class="body-text">Both apps share the same code and the same native features.</div></div>
+      <div class="row"><div class="num">03</div><div class="body-title">Separate settings per app</div><div class="body-text">Each app has its own settings, branding, Firebase project and store listing.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>'Capacitor' is the framework that wraps a website in a native app. It's what lets one team ship the same product on iOS and Android.</li><li>The website handles the customer journeys. The shell handles the phone features on the next slide.</li></ul></aside>
+</section>
+
+<section data-layout="rows" class="slide slide--light" data-section="The apps">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">01.</span>Phone features</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="rows rows--5">
+      <div class="row"><div class="num">01</div><div class="body-title">Face ID sign-in</div><div class="body-text">Customers sign in with Face ID or their phone's own lock.</div></div>
+      <div class="row"><div class="num">02</div><div class="body-title">Push notifications</div><div class="body-text">Sent through Firebase, and Apple's push service on iPhone.</div></div>
+      <div class="row"><div class="num">03</div><div class="body-title">Tracking consent</div><div class="body-text">The Apple prompt that asks before we track anyone.</div></div>
+      <div class="row"><div class="num">04</div><div class="body-title">Documents</div><div class="body-text">Customer documents open natively on the phone.</div></div>
+      <div class="row"><div class="num">05</div><div class="body-title">App lifecycle</div><div class="body-text">The native side of opening, closing and loading the app.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>Picnic and Motivo share nearly all of this. Small differences live in each app's settings.</li><li>This list matters for chapter 02: if you touch anything here, you need a new store build.</li></ul></aside>
+</section>
+
+<section data-layout="metrics" class="slide slide--light metrics--ink" data-section="The apps">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">01.</span>Supported phones</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="metrics metrics--3">
+      <div class="metric"><div class="value">iOS 15+</div><div class="label">Oldest iPhone software we support</div></div>
+      <div class="metric"><div class="value">Android 7+</div><div class="label">Oldest Android we support (API 24)</div></div>
+      <div class="metric"><div class="value">API 36</div><div class="label">The Android version we build against</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>iOS ships as an iPhone app only. There's no iPad version.</li><li>Google raises the minimum build version every year. Check API 36 still meets it before the next Android release.</li></ul></aside>
+</section>
+
+<section data-layout="table" class="slide slide--light" data-section="The apps">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">01.</span>Where the apps point</h2>
+  <div class="rule"></div>
+  <p class="lede">Both apps load the live websites. There's no separate test version of the app.</p>
+  <div class="content" style="margin-top:48px">
+    <table class="grid">
+      <thead><tr><th>App</th><th>Loads</th></tr></thead>
+      <tbody>
+        <tr><td>Picnic</td><td>my-app.picnicinsurance.com</td></tr>
+        <tr><td>Motivo</td><td>my-app.motivoinsurance.ai</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="notes"><ul><li>This catches people out. Whatever you test in the app is the live site. See the build separation issue in chapter 06.</li></ul></aside>
+</section>
+
+<section data-layout="table" class="slide slide--light" data-section="The apps">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">01.</span>Links</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:48px">
+    <table class="grid">
+      <thead><tr><th></th><th>Picnic</th><th>Motivo</th></tr></thead>
+      <tbody>
+        <tr><td>App Store</td><td>Not published yet</td><td><a class="link" href="https://apps.apple.com/gb/app/motivo-insurance/id6793910380" target="_blank" rel="noopener">Live</a></td></tr>
+        <tr><td>Google Play</td><td>Approved</td><td><a class="link" href="https://play.google.com/store/apps/details?id=com.firstcentralinsurance.motivo" target="_blank" rel="noopener">Live</a></td></tr>
+        <tr><td>App Store Connect</td><td><a class="link" href="https://appstoreconnect.apple.com/apps/6801177744/distribution/ios/version/inflight" target="_blank" rel="noopener">App 6801177744</a></td><td><a class="link" href="https://appstoreconnect.apple.com/apps/6793910380/distribution/ios/version/deliverable" target="_blank" rel="noopener">App 6793910380</a></td></tr>
+        <tr><td>Firebase</td><td><a class="link" href="https://console.firebase.google.com/project/picnic-insurance/overview" target="_blank" rel="noopener">picnic-insurance</a></td><td><a class="link" href="https://console.firebase.google.com/project/motivo-insurance/overview" target="_blank" rel="noopener">motivo-insurance</a></td></tr>
+        <tr><td>Privacy policy</td><td><a class="link" href="https://www.picnicinsurance.com/legal-information/privacy-information" target="_blank" rel="noopener">picnicinsurance.com</a></td><td><a class="link" href="https://www.motivoinsurance.ai/privacy-notice" target="_blank" rel="noopener">motivoinsurance.ai</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="notes"><ul><li>The full links are in section 2.5 of the booklet. I'll share it after the session.</li><li>The account owners and IDs are in Document 3.</li></ul></aside>
+</section>
+
+<section data-layout="divider" class="slide slide--dark" data-section="Change management" data-title="02. Change management">
+  <div class="logo" data-logo></div>
+  <div class="divider">
+    <div class="divider-num">02.</div>
+    <h1>Change management</h1>
+    <p class="deck-sub">Changes that require a new store submission</p>
+  </div>
+</section>
+
+<section data-layout="compare" class="slide slide--light" data-section="Change management">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">02.</span>Does it need a new build?</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:40px">
+    <div class="compare">
+      <div class="col">
+        <div class="col-head">No, ship it on the website</div>
+        <div class="group"><ul class="marks"><li><span class="m">+</span><span>Content and copy</span></li><li><span class="m">+</span><span>Styling</span></li><li><span class="m">+</span><span>Customer journeys</span></li><li><span class="m">+</span><span>Anything else that only touches the website</span></li></ul></div>
+      </div>
+      <div class="col">
+        <div class="col-head">Yes, it needs a store release</div>
+        <div class="group"><ul class="marks neg"><li><span class="m">&mdash;</span><span>Native iOS or Android code</span></li><li><span class="m">&mdash;</span><span>Capacitor or plugin updates</span></li><li><span class="m">&mdash;</span><span>New phone permissions or features</span></li><li><span class="m">&mdash;</span><span>Push changes that need native setup</span></li><li><span class="m">&mdash;</span><span>App IDs, signing or Firebase settings</span></li><li><span class="m">&mdash;</span><span>New Apple or Google requirements</span></li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>Because the apps load the website, a web release reaches app users straight away, with no store review.</li><li>Still test web changes inside both apps before they go live, as things can look different in the app (more on that in chapter 06).</li><li>Store listing changes, like the copy and screenshots, go through App Store Connect or Play Console, and most of them don't need a new build.</li></ul></aside>
+</section>
+
+<section data-layout="statement" class="slide slide--light" data-section="Change management" data-title="02. Apple's rule">
+  <div class="logo" data-logo></div>
+  <div class="statement">
+    <span class="eyebrow">02. Apple's rule</span>
+    <p>You can <span class="coral">change the website</span> freely, as long as the app still does the same job. If a change adds or alters phone features, or changes what the app is for, it needs a <span class="coral">new build</span> and App Review.</p>
+  </div>
+  <aside class="notes"><ul><li>This is Apple's guideline 2.5.2, for apps that load web content.</li><li>Updating content and journeys on the website is fine. Turning the app into a different product through the website isn't.</li><li>Adding or removing plugins is covered in Document 2.</li></ul></aside>
+</section>
+
+<section data-layout="divider" class="slide slide--dark" data-section="Push notifications" data-title="03. Push notifications">
+  <div class="logo" data-logo></div>
+  <div class="divider">
+    <div class="divider-num">03.</div>
+    <h1>Push notifications</h1>
+    <p class="deck-sub">Sending broadcast notifications through Firebase</p>
+  </div>
+</section>
+
+<section data-layout="table" class="slide slide--light" data-section="Push notifications">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">03.</span>Firebase setup</h2>
+  <div class="rule"></div>
+  <p class="lede">Each app has its own Firebase project and its own broadcast list.</p>
+  <div class="content" style="margin-top:48px">
+    <table class="grid">
+      <thead><tr><th>App</th><th>Firebase project</th><th>Broadcast topic</th></tr></thead>
+      <tbody>
+        <tr><td>Picnic</td><td>picnic-insurance</td><td>picnic-broadcast-all</td></tr>
+        <tr><td>Motivo</td><td>motivo-insurance</td><td>motivo-broadcast-all</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="notes"><ul><li>A 'topic' is Firebase's word for a mailing list of devices.</li><li>Both projects already belong to your team. Our account keeps access until we come off at closure.</li></ul></aside>
+</section>
+
+<section data-layout="split" class="slide slide--light" data-section="Push notifications">
+  <div class="split-media"><img src="assets/firebase-messaging.png" alt="" style="object-fit:contain;padding:48px;background:#EDEDED"></div>
+  <div class="logo" data-logo></div>
+  <div class="split-body">
+    <h2><span class="idx">03.</span>How phones join the list</h2>
+    <div class="stack">
+      <div class="item"><div class="num">01</div><div><div class="body-title">The app creates it</div><div class="body-text">You don't create the topic in Firebase. The app does that for you.</div></div></div>
+      <div class="item"><div class="num">02</div><div><div class="body-title">Sign-in adds the phone</div><div class="body-text">When a customer signs in, the app adds their phone to that app's broadcast topic.</div></div></div>
+      <div class="item"><div class="num">03</div><div><div class="body-title">Then you can target it</div><div class="body-text">Once phones have joined, the topic shows up as a target when you create a message.</div></div></div>
+    </div>
+  </div>
+  <aside class="notes"><ul><li>So if a topic looks empty in Firebase, it usually means nobody has signed in on that build yet.</li></ul></aside>
+</section>
+
+<section data-layout="steps" class="slide slide--light" data-section="Push notifications">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">03.</span>Sending a broadcast, steps 1 to 4</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="steps steps--4">
+      <div class="step"><div class="num">01</div><div class="step-body"><div class="body-title">Open Firebase</div><div class="body-text">Open the project for the app and go to Messaging.</div></div></div>
+      <div class="step"><div class="num">02</div><div class="step-body"><div class="body-title">New campaign</div><div class="body-text">Pick New campaign, then Notifications.</div></div></div>
+      <div class="step"><div class="num">03</div><div class="step-body"><div class="body-title">Write it</div><div class="body-text">Add a title and the message.</div></div></div>
+      <div class="step"><div class="num">04</div><div class="step-body"><div class="body-title">Pick a target</div><div class="body-text">Under Target, choose Topic.</div></div></div>
+    </div>
+  </div>
+
+</section>
+
+<section data-layout="split" class="slide slide--light" data-section="Push notifications">
+  <div class="split-media"><img src="assets/firebase-compose.png" alt="" style="object-fit:contain;padding:48px;background:#EDEDED"></div>
+  <div class="logo" data-logo></div>
+  <div class="split-body">
+    <h2><span class="idx">03.</span>Sending a broadcast, steps 5 to 7</h2>
+    <div class="stack">
+      <div class="item"><div class="num">05</div><div><div class="body-title">Choose the topic</div><div class="body-text">picnic-broadcast-all or motivo-broadcast-all.</div></div></div>
+      <div class="item"><div class="num">06</div><div><div class="body-title">Set timing</div><div class="body-text">Check the schedule and any extra options.</div></div></div>
+      <div class="item"><div class="num">07</div><div><div class="body-title">Check, then send</div><div class="body-text">Read it through once more before you publish.</div></div></div>
+    </div>
+  </div>
+  <aside class="notes"><ul><li>The easy mistake is the wrong project. Picnic and Motivo look the same in Firebase, so check the project name at the top first.</li><li>Always do the test send on the next slide before a real one.</li></ul></aside>
+</section>
+
+<section data-layout="rows" class="slide slide--light" data-section="Push notifications">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">03.</span>Test before you send</h2>
+  <div class="rule"></div>
+  <p class="lede">Send it to a test phone first, then check:</p>
+  <div class="content" style="margin-top:24px">
+    <div class="rows rows--5">
+      <div class="row"><div class="num">01</div><div class="body-title">Delivery</div><div class="body-text">The message arrives on every platform you meant to send to.</div></div>
+      <div class="row"><div class="num">02</div><div class="body-title">Content</div><div class="body-text">The title and message display properly.</div></div>
+      <div class="row"><div class="num">03</div><div class="body-title">App state</div><div class="body-text">It behaves properly with the app open and with it in the background.</div></div>
+      <div class="row"><div class="num">04</div><div class="body-title">Firebase project</div><div class="body-text">You've picked the right app's project.</div></div>
+      <div class="row"><div class="num">05</div><div class="body-title">Topic</div><div class="body-text">You've picked the live broadcast topic before you publish.</div></div>
+    </div>
+  </div>
+
+</section>
+
+<section data-layout="rows" class="slide slide--light" data-section="Push notifications">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">03.</span>Apple push key</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="rows">
+      <div class="row"><div class="num">01</div><div class="body-title">One key for both</div><div class="body-text">Picnic and Motivo use the same Apple push key, for testing and for live.</div></div>
+      <div class="row"><div class="num">02</div><div class="body-title">Expiry</div><div class="body-text">The key doesn't expire, so you only need to replace it if it's revoked, leaked or you decide to rotate it.</div></div>
+      <div class="row"><div class="num">03</div><div class="body-title">Replacing the key</div><div class="body-text">Upload the new .p8 file, Key ID and Team ID to both Firebase projects, then test on a real iPhone.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>Apple's push service is called APNs. This key is what lets Firebase talk to it.</li><li>The key details are in Document 3.</li></ul></aside>
+</section>
+
+<section data-layout="rows" class="slide slide--light" data-section="Push notifications">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">03.</span>What push can't do yet</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="rows">
+      <div class="row"><div class="num">01</div><div class="body-title">Broadcast only</div><div class="body-text">Every message goes to everyone on that app, so you can't target an individual customer.</div></div>
+      <div class="row"><div class="num">02</div><div class="body-title">Sign-in first</div><div class="body-text">A phone only joins the list once the customer signs in.</div></div>
+      <div class="row"><div class="num">03</div><div class="body-title">No opt-out on logout</div><div class="body-text">The phone stays on the list after the customer logs out.</div></div>
+      <div class="row"><div class="num">04</div><div class="body-title">No deep links</div><div class="body-text">A notification opens the app, not a specific page.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>We scoped push as broadcast only. Any of these is new development, and most of it needs a new store release.</li><li>The native side of push is in Document 2.</li></ul></aside>
+</section>
+
+<section data-layout="divider" class="slide slide--dark" data-section="Release management" data-title="04. Release management">
+  <div class="logo" data-logo></div>
+  <div class="divider">
+    <div class="divider-num">04.</div>
+    <h1>Release management</h1>
+    <p class="deck-sub">Submitting and releasing on the App Store and Google Play</p>
+  </div>
+</section>
+
+<section data-layout="rows" class="slide slide--light" data-section="Release management">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">04.</span>Store access</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="rows">
+      <div class="row"><div class="num">01</div><div class="body-title">App Store Connect</div><div class="body-text">Our account has Admin access. It can create versions, submit them and release them.</div></div>
+      <div class="row"><div class="num">02</div><div class="body-title">Google Play Console</div><div class="body-text">Our account has Admin access. It can create releases and publish them.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>We come off both consoles 4 weeks after Apple approves Picnic on iOS. Before then, make sure someone on your side has Admin (or a role that can submit and release) on both.</li></ul></aside>
+</section>
+
+<section data-layout="roadmap" class="slide slide--light roadmap" data-section="Release management">
+  <div class="logo" data-logo></div>
+  <div class="roadmap-intro">
+    <span class="eyebrow">Steps 01–05</span>
+    <h2 style="margin-top:var(--space-2)"><span class="idx">04.</span>Apple release</h2>
+    <p class="lede">Once your build has uploaded and finished processing in App Store Connect.</p>
+  </div>
+  <div class="roadmap-panel">
+    <span class="eyebrow">Before you submit</span>
+    <div class="timeline timeline--5">
+      <div class="phase"><div class="phase-num">01</div><div class="body-title">Open the version</div><div class="body-text">Open the app in App Store Connect and create or open the iOS version.</div></div>
+      <div class="phase"><div class="phase-num">02</div><div class="body-title">Pick the build</div><div class="body-text">Select the build you uploaded.</div></div>
+      <div class="phase"><div class="phase-num">03</div><div class="body-title">Check the listing</div><div class="body-text">Description, screenshots, privacy answers and review info are all up to date.</div></div>
+      <div class="phase"><div class="phase-num">04</div><div class="body-title">Check the reviewer login</div><div class="body-text">The test login Apple uses works on the live app.</div></div>
+      <div class="phase"><div class="phase-num">05</div><div class="body-title">Turn on Manual release</div><div class="body-text">So Apple's approval doesn't push the update live on its own.</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-layout="roadmap" class="slide slide--light roadmap roadmap--flip" data-section="Release management">
+  <div class="logo" data-logo></div>
+  <div class="roadmap-intro">
+    <span class="eyebrow">Steps 06–09</span>
+    <h2 style="margin-top:var(--space-2)"><span class="idx">04.</span>Apple release</h2>
+    <p class="lede">Submitting, signing it off and checking it went live.</p>
+  </div>
+  <div class="roadmap-panel">
+    <span class="eyebrow">Review and release</span>
+    <div class="timeline">
+      <div class="phase"><div class="phase-num">06</div><div class="body-title">Submit</div><div class="body-text">Send it for App Review.</div></div>
+      <div class="phase"><div class="phase-num">07</div><div class="body-title">Keep an eye on it</div><div class="body-text">Watch the status and answer any questions or rejections.</div></div>
+      <div class="phase"><div class="phase-num">08</div><div class="body-title">Sign it off</div><div class="body-text">Once Apple approves, get the go-ahead internally, then release it yourself.</div></div>
+      <div class="phase"><div class="phase-num">09</div><div class="body-title">Check it's live</div><div class="body-text">Look at the App Store listing and run a quick check on the live app.</div></div>
+    </div>
+  </div>
+  <aside class="notes"><ul><li>Step 4 is the one that got us a rejection on Google, so it's worth doing on Apple too.</li><li>Manual release means Apple approving the update and the update going live are two separate decisions, which gives you a bit of breathing room.</li></ul></aside>
+</section>
+
+<section data-layout="split" class="slide slide--light" data-section="Release management">
+  <div class="split-media"><img src="assets/image3.png" alt="" style="object-fit:contain;padding:48px;background:#EDEDED"></div>
+  <div class="logo" data-logo></div>
+  <div class="split-body">
+    <h2><span class="idx">04.</span>App Store Connect</h2>
+    <p class="lede">This is where you set Manual release, on the version page, before you submit.</p>
+    <div class="stack">
+      <div class="item"><div class="num">01</div><div><div class="body-title">Select Manual release</div><div class="body-text">Apple's approval then doesn't push the update live by itself.</div></div></div>
+      <div class="item"><div class="num">02</div><div><div class="body-title">Release it yourself</div><div class="body-text">Once your team signs the update off internally, release the approved version from App Store Connect.</div></div></div>
+    </div>
+  </div>
+  <aside class="notes"><ul><li>Do this on every version. It only takes a second, and it means you choose when the update goes live.</li></ul></aside>
+</section>
+
+<section data-layout="roadmap" class="slide slide--light roadmap" data-section="Release management">
+  <div class="logo" data-logo></div>
+  <div class="roadmap-intro">
+    <span class="eyebrow">Steps 01–05</span>
+    <h2 style="margin-top:var(--space-2)"><span class="idx">04.</span>Google release</h2>
+    <p class="lede">Once you have the signed Android build (the .aab file).</p>
+  </div>
+  <div class="roadmap-panel">
+    <span class="eyebrow">Before you submit</span>
+    <div class="timeline timeline--5">
+      <div class="phase"><div class="phase-num">01</div><div class="body-title">Open Production</div><div class="body-text">In Play Console, go to Production.</div></div>
+      <div class="phase"><div class="phase-num">02</div><div class="body-title">Upload</div><div class="body-text">Create a new release and upload the signed .aab.</div></div>
+      <div class="phase"><div class="phase-num">03</div><div class="body-title">Version details</div><div class="body-text">Check the version name and number, then add release notes.</div></div>
+      <div class="phase"><div class="phase-num">04</div><div class="body-title">Clear the warnings</div><div class="body-text">Go through any warnings, listing changes and app content questions.</div></div>
+      <div class="phase"><div class="phase-num">05</div><div class="body-title">Check the build</div><div class="body-text">Make sure it's the live build and not a test one.</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-layout="roadmap" class="slide slide--light roadmap roadmap--flip" data-section="Release management">
+  <div class="logo" data-logo></div>
+  <div class="roadmap-intro">
+    <span class="eyebrow">Steps 06–09</span>
+    <h2 style="margin-top:var(--space-2)"><span class="idx">04.</span>Google release</h2>
+    <p class="lede">Submitting, publishing and checking it went live.</p>
+  </div>
+  <div class="roadmap-panel">
+    <span class="eyebrow">Review and publish</span>
+    <div class="timeline">
+      <div class="phase"><div class="phase-num">06</div><div class="body-title">Submit</div><div class="body-text">Send the release for Google's review.</div></div>
+      <div class="phase"><div class="phase-num">07</div><div class="body-title">Keep an eye on it</div><div class="body-text">Track it in Publishing overview.</div></div>
+      <div class="phase"><div class="phase-num">08</div><div class="body-title">Publish</div><div class="body-text">With Managed publishing on, approval doesn't go live by itself. Check the list, then hit Publish changes.</div></div>
+      <div class="phase"><div class="phase-num">09</div><div class="body-title">Check it's live</div><div class="body-text">Confirm the rollout and run a quick check on the live app.</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-layout="statement" class="slide slide--dark" data-section="Release management" data-title="04. Publish changes">
+  <div class="logo" data-logo></div>
+  <div class="statement">
+    <span class="eyebrow">04. Publish changes</span>
+    <p>Publish changes sends out everything that's approved, not just your latest release.</p>
+  </div>
+  <aside class="notes"><ul><li>This is the one I'd underline. If a listing change or an older release is sitting approved in the queue, it goes out too.</li><li>Read the whole list in Publishing overview before you press the button.</li></ul></aside>
+</section>
+
+<section data-layout="compare" class="slide slide--light" data-section="Release management">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">04.</span>Holding a release</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="compare">
+      <div class="col">
+        <div class="col-head">iOS</div>
+        <div class="group"><ul class="marks"><li><span class="m">+</span><span>Manual release holds an approved version until you're ready.</span></li><li><span class="m">+</span><span>Spot a problem before release? Just don't release it.</span></li></ul></div>
+      </div>
+      <div class="col">
+        <div class="col-head">Android</div>
+        <div class="group"><ul class="marks"><li><span class="m">+</span><span>A staged rollout sends the update to a share of users first.</span></li><li><span class="m">+</span><span>Spot a problem? Halt the rollout in Play Console.</span></li><li><span class="m">+</span><span>Managed publishing holds approved changes until you publish them.</span></li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>If the update is already fully live, fix web problems on the website. Native problems need a fixed build and a new release.</li></ul></aside>
+</section>
+
+<section data-layout="rows" class="slide slide--light" data-section="Release management">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">04.</span>Review times</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="rows">
+      <div class="row"><div class="num">01</div><div class="body-title">Timing</div><div class="body-text">Apple and Google review times vary, so build some slack into the release plan.</div></div>
+      <div class="row"><div class="num">02</div><div class="body-title">Questions and rejections</div><div class="body-text">Allow time for back and forth, especially for changes to privacy, permissions or sign-in, which get a closer look.</div></div>
+      <div class="row"><div class="num">03</div><div class="body-title">Fixed dates</div><div class="body-text">If the date matters, submit early and hold the release with Manual release or Managed publishing.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>You can't schedule an approval, but you can get it approved early and then choose when it goes live.</li></ul></aside>
+</section>
+
+<section data-layout="steps" class="slide slide--light" data-section="Release management">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">04.</span>If you get rejected</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="steps steps--4 steps--rows">
+      <div class="step"><div class="num">01</div><div class="step-body"><div class="body-title">Read it</div><div class="body-text">The reason, plus any screenshots or test details.</div></div></div>
+      <div class="step"><div class="num">02</div><div class="step-body"><div class="body-title">Reproduce it</div><div class="body-text">On the same live build.</div></div></div>
+      <div class="step"><div class="num">03</div><div class="step-body"><div class="body-title">Work out where</div><div class="body-text">App code, website, store listing or a reviewer misunderstanding.</div></div></div>
+      <div class="step"><div class="num">04</div><div class="step-body"><div class="body-title">Fix it</div><div class="body-text">Make the change and test it.</div></div></div>
+      <div class="step"><div class="num">05</div><div class="step-body"><div class="body-title">Check access</div><div class="body-text">The reviewer login and live journeys work.</div></div></div>
+      <div class="step"><div class="num">06</div><div class="step-body"><div class="body-title">Explain it</div><div class="body-text">Add a note for the reviewer.</div></div></div>
+      <div class="step"><div class="num">07</div><div class="step-body"><div class="body-title">Resubmit</div><div class="body-text">Send it back and keep an eye on it.</div></div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>Don't rebuild the app unless the fix is in the app. Listing info, reviewer access and website problems can all be fixed without a new build.</li></ul></aside>
+</section>
+
+<section data-layout="table" class="slide slide--light" data-section="Release management">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">04.</span>Rejections so far</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:48px">
+    <table class="grid">
+      <thead><tr><th>Rejection</th><th>App</th><th>What happened</th><th>How we fixed it</th></tr></thead>
+      <tbody>
+        <tr><td>Apple 5.1.1(iv), tracking consent</td><td>Motivo iOS</td><td>Some analytics and marketing tracking still ran after the customer chose Reject All</td><td>We now wait for the tracking choice before the website loads, and we reviewed the cookies</td></tr>
+        <tr><td>Google Play, reviewer access</td><td>Motivo Android</td><td>The reviewer couldn't sign in with the login we gave</td><td>We fixed the login and tested it on the live app</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="notes"><ul><li>Both of these are now on the checklist on the next slide, so they shouldn't come back.</li></ul></aside>
+</section>
+
+<section data-layout="table" class="slide slide--light table--dense" data-section="Release management">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">04.</span>Before you submit</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:32px">
+    <table class="grid">
+      <thead><tr><th>Check</th><th>iOS</th><th>Android</th></tr></thead>
+      <tbody>
+        <tr><td>No tracking before consent, or after Reject All</td><td class="yes">&#10003;</td><td></td></tr>
+        <tr><td>Cookie list checked, removed trackers gone from live</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+        <tr><td>Certificate chain works on older Android versions</td><td></td><td class="yes">&#10003;</td></tr>
+        <tr><td>Review notes list the cookies and say which are essential</td><td class="yes">&#10003;</td><td></td></tr>
+        <tr><td>Reviewer login works on live</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+        <tr><td>Store screenshots up to date and approved</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+        <tr><td>Live build, not a test build</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+        <tr><td>Manual release / Managed publishing on</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="notes"><ul><li>How to upload a build is in Document 2.</li></ul></aside>
+</section>
+
+<section data-layout="divider" class="slide slide--dark" data-section="Maintenance" data-title="05. Maintenance">
+  <div class="logo" data-logo></div>
+  <div class="divider">
+    <div class="divider-num">05.</div>
+    <h1>Maintenance</h1>
+    <p class="deck-sub">Ongoing checks, upgrades and renewals</p>
+  </div>
+</section>
+
+<section data-layout="table" class="slide slide--light" data-section="Maintenance">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">05.</span>What to check, and when</h2>
+  <div class="rule"></div>
+  <p class="lede">All of these sit with 1st Central, or whoever you name as engineering owner.</p>
+  <div class="content" style="margin-top:40px">
+    <table class="grid">
+      <thead><tr><th>Check</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Apple and Google requirements</td><td>Before each release, and when they announce changes</td></tr>
+        <tr><td>Capacitor and plugin updates</td><td>Every so often, and before any native work</td></tr>
+        <tr><td>Signing and push keys</td><td>Before each release, and if a key or owner changes</td></tr>
+        <tr><td>Dependencies and security alerts</td><td>Every so often, and before upgrading anything</td></tr>
+        <tr><td>Live domains and in-app loading</td><td>After a domain, certificate or big website change</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<section data-layout="rows" class="slide slide--light" data-section="Maintenance">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">05.</span>Upgrades and renewals</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="rows">
+      <div class="row"><div class="num">01</div><div class="body-title">Apple and Google rules</div><div class="body-text">Both raise their minimums regularly. Check before each submission and update the app if needed.</div></div>
+      <div class="row"><div class="num">02</div><div class="body-title">Capacitor and plugins</div><div class="body-text">Plan upgrades like any other piece of work. Read the release notes first, then test both apps on both platforms.</div></div>
+      <div class="row"><div class="num">03</div><div class="body-title">Signing</div><div class="body-text">iOS signs automatically, but it's worth checking the certificates before each release. Keep the Android upload key somewhere safe, as you'll need it for every future release.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>After an upgrade, the things most likely to break are sign-in, push, tracking consent and how the website loads in the app.</li><li>Nothing is upgraded automatically today.</li><li>Lose the Android key and you can't publish until Google resets it, which takes time. Expiry dates are in Document 3, upgrade steps in Document 2.</li></ul></aside>
+</section>
+
+<section data-layout="rows" class="slide slide--light" data-section="Maintenance">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">05.</span>Dependencies and domains</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="rows">
+      <div class="row"><div class="num">01</div><div class="body-title">Dependencies</div><div class="body-text">Check Capacitor, plugins and other packages for security alerts every so often, and test both apps after any update, as nothing scans for this automatically yet.</div></div>
+      <div class="row"><div class="num">02</div><div class="body-title">Changing a domain</div><div class="body-text">A new web address needs a new app build and store release, updated privacy and marketing links in both stores, and a certificate check on older Android phones.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>The domain one is easy to miss. The website address is built into the app, so a domain change isn't web-only.</li><li>Automated dependency scanning would be a cheap win once the repository is on your side.</li></ul></aside>
+</section>
+
+<section data-layout="divider" class="slide slide--dark" data-section="Known issues" data-title="06. Known issues">
+  <div class="logo" data-logo></div>
+  <div class="divider">
+    <div class="divider-num">06.</div>
+    <h1>Known issues</h1>
+    <p class="deck-sub">Issues identified during delivery and how to diagnose them</p>
+  </div>
+</section>
+
+<section data-layout="case" class="slide slide--light" data-section="Known issues">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">06.</span>Android certificate error</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:48px">
+    <div class="case">
+      <div class="case-col"><span class="eyebrow">What happened</span><div class="body-text">On older Android phones the app doesn't load and shows a security error, while newer phones load it fine. The server's certificate setup doesn't work with older Android versions, so the fix sits on the server and not in the app.</div></div>
+      <div class="case-col"><span class="eyebrow">Status</span><div class="body-text">This issue is still open. DCL handles the server certificate, and the fix is with them on the server side.</div></div>
+      <div class="case-col"><span class="eyebrow">What to do next</span><div class="body-text">When DCL's fix is live, check the live certificate chain on every supported Android version before the next Android release. Never bypass the SSL check in the app.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>This one isn't fixed yet. It's with DCL, because the certificate sits on their server.</li><li>The app doesn't do anything clever with certificates, and it shouldn't. A bypass would hide the error and open a real security hole.</li></ul></aside>
+</section>
+
+<section data-layout="case" class="slide slide--light" data-section="Known issues">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">06.</span>Tracking consent order</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:48px">
+    <div class="case">
+      <div class="case-col"><span class="eyebrow">What happened</span><div class="body-text">Apple rejected Motivo because tracking ran before consent, and after Reject All.</div></div>
+      <div class="case-col"><span class="eyebrow">Why</span><div class="body-text">On iPhone, the tracking question has to be answered before the website loads.</div></div>
+      <div class="case-col"><span class="eyebrow">What to do</span><div class="body-text">Both apps now handle this natively. Retest on iPhone after any website change to cookies, analytics or tracking.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>The risk now sits on the web side. A new marketing tag added to the website could bring this rejection back.</li></ul></aside>
+</section>
+
+<section data-layout="case" class="slide slide--light" data-section="Known issues">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">06.</span>In-app rendering</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:48px">
+    <div class="case">
+      <div class="case-col"><span class="eyebrow">What happened</span><div class="body-text">Some pages look or behave differently in the app than in a browser.</div></div>
+      <div class="case-col"><span class="eyebrow">Why</span><div class="body-text">The app shows the website through its own built-in browser, which isn't quite the same.</div></div>
+      <div class="case-col"><span class="eyebrow">What to do</span><div class="body-text">Test layout changes on real iPhones and Android phones. Watch navigation, scrolling, pop-ups, documents and touch.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>Something that works fine in Chrome or Safari can still behave differently in the app, so it needs its own check.</li></ul></aside>
+</section>
+
+<section data-layout="case" class="slide slide--light" data-section="Known issues">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">06.</span>Building the right app</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:48px">
+    <div class="case">
+      <div class="case-col"><span class="eyebrow">What happened</span><div class="body-text">It's possible to build the wrong app, or point it at the wrong site.</div></div>
+      <div class="case-col"><span class="eyebrow">Why</span><div class="body-text">One codebase builds both apps and a build setting picks which one, with no separate test or live switch.</div></div>
+      <div class="case-col"><span class="eyebrow">What to do</span><div class="body-text">Before every store build, check the app setting, app ID, Firebase file and web address.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>The full technical detail is in Document 2.</li></ul></aside>
+</section>
+
+<section data-layout="table" class="slide slide--light" data-section="Known issues">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">06.</span>Troubleshooting, part 1</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:48px">
+    <table class="grid">
+      <thead><tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Android security or certificate error</td><td>Server certificate chain doesn't work on older Android versions (open issue, with DCL)</td><td>Check DCL's server fix is live, then test the chain on older versions</td></tr>
+        <tr><td>Push doesn't arrive</td><td>Permission, topic, Firebase or Apple key setup</td><td>Check permission, project and topic. On iPhone, check the Apple key in Firebase</td></tr>
+        <tr><td>Push works on one app only</td><td>Wrong Firebase file or topic</td><td>Check the Picnic or Motivo Firebase setup and topic</td></tr>
+        <tr><td>App loads the wrong brand</td><td>Wrong build setting</td><td>Check the app setting, IDs, Firebase and web address, then rebuild</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<section data-layout="table" class="slide slide--light" data-section="Known issues">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">06.</span>Troubleshooting, part 2</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:48px">
+    <table class="grid">
+      <thead><tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Reviewer can't sign in</td><td>Old login, or the live sign-in is broken</td><td>Test the login on live and update the review info</td></tr>
+        <tr><td>Page looks different in the app</td><td>The app's built-in browser</td><td>Reproduce on a real phone and compare with the browser</td></tr>
+        <tr><td>Tracking before consent on iPhone</td><td>Cookie or tracking setup changed</td><td>Recheck the consent order and cookie setup before resubmitting</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<section data-layout="rows" class="slide slide--light" data-section="Known issues">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">06.</span>Tools we use</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="rows rows--5">
+      <div class="row"><div class="num">01</div><div class="body-title">Xcode and device logs</div><div class="body-text">iPhone app and build problems.</div></div>
+      <div class="row"><div class="num">02</div><div class="body-title">Safari Web Inspector</div><div class="body-text">Looking inside the website as it runs in the iPhone app.</div></div>
+      <div class="row"><div class="num">03</div><div class="body-title">Android Studio and Logcat</div><div class="body-text">Android app, in-app browser and certificate errors.</div></div>
+      <div class="row"><div class="num">04</div><div class="body-title">Firebase Console</div><div class="body-text">Push setup and test messages.</div></div>
+      <div class="row"><div class="num">05</div><div class="body-title">App Store Connect and Play Console</div><div class="body-text">Where a submission or release is up to.</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>If it looks like a website or backend problem, bring the web team in alongside these checks.</li></ul></aside>
+</section>
+
+<section data-layout="table" class="slide slide--light" data-section="Known issues">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">06.</span>Rolling back</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:48px">
+    <table class="grid">
+      <thead><tr><th></th><th>iOS</th><th>Android</th></tr></thead>
+      <tbody>
+        <tr><td>Before it's live</td><td>Don't release it (Manual release)</td><td>Halt the staged rollout, or hold it with Managed publishing</td></tr>
+        <tr><td>Live, app problem</td><td>Ship a fixed build as a new version</td><td>Ship a fixed build with a new version number</td></tr>
+        <tr><td>Live, website problem</td><td>Fix it on the website. No store release.</td><td>Fix it on the website. No store release.</td></tr>
+      </tbody>
+    </table>
+    <p class="footnote">Work out whether it's the app or the website before you start a store release.</p>
+  </div>
+
+  <aside class="notes"><ul><li>Once an update is fully live, neither store lets you roll back, so the way out is a new release with the fix.</li></ul></aside>
+</section>
+
+<section data-layout="team" class="slide slide--light" data-section="Known issues">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">06.</span>Who to contact</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:40px">
+    <div class="contacts">
+      <div class="contact-person"><div class="capsule"><img src="assets/andrew-burton.png" alt="Andrew Burton"></div><div class="contact-name">Andrew Burton</div><div class="body-text">Founder and CEO</div><div class="body-text contact-email">andrew@shoreditchdesignstudio.com</div></div>
+      <div class="contact-person"><div class="capsule"><img src="assets/sean-ayeltigah.png" alt="Sean Ayeltigah"></div><div class="contact-name">Sean Ayeltigah</div><div class="body-text">Design Director</div><div class="body-text contact-email">sean@shoreditchdesignstudio.com</div></div>
+      <div class="contact-person"><div class="capsule"><img src="assets/austin-joseph.png" alt="Austin Joseph"></div><div class="contact-name">Austin Joseph</div><div class="body-text">Technical Project Manager</div><div class="body-text contact-email">austin@shoreditchdesignstudio.com</div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>These are the three of us at Shoreditch you can contact about the apps.</li><li>I'm the first contact for day-to-day and technical questions, and Andrew and Sean are there if something needs escalating.</li></ul></aside>
+</section>
+
+<section data-layout="divider" class="slide slide--dark" data-section="Closure" data-title="07. Closure">
+  <div class="logo" data-logo></div>
+  <div class="divider">
+    <div class="divider-num">07.</div>
+    <h1>Closure</h1>
+    <p class="deck-sub">Outstanding actions before final handover</p>
+  </div>
+</section>
+
+<section data-layout="table" class="slide slide--light" data-section="Closure">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">07.</span>Still to do</h2>
+  <div class="rule"></div>
+  <div class="content" style="margin-top:48px">
+    <table class="grid">
+      <thead><tr><th>What</th><th>Who</th><th>By when</th></tr></thead>
+      <tbody>
+        <tr><td>Publish Picnic on both stores (in progress, Android approved)</td><td>Shoreditch, 1st Central</td><td>Before final handover</td></tr>
+        <tr><td>Check the Android certificate on older versions (with DCL)</td><td>DCL, then 1st Central</td><td>Before the next Android release</td></tr>
+        <tr><td>Hand over credentials and signing files</td><td>Shoreditch, 1st Central</td><td>Before final handover</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="notes"><ul><li>Google has approved Picnic on Android, and we expect Apple to approve it on iOS this week.</li><li>The certificate fix is with DCL on the server side. Once it's live, your team checks it on older Android versions.</li></ul></aside>
+</section>
+
+<section data-layout="table" class="slide slide--light" data-section="Closure">
+  <div class="logo" data-logo></div>
+  <h2><span class="idx">07.</span>Access and sign-off</h2>
+  <div class="rule"></div>
+  <p class="lede">We expect Apple to approve Picnic on iOS this week, and we come off each account 4 weeks after that.</p>
+  <div class="content" style="margin-top:40px">
+    <table class="grid">
+      <thead><tr><th>We come off</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>App Store Connect</td><td>4 weeks after Picnic iOS approval</td></tr>
+        <tr><td>Google Play Console</td><td>4 weeks after Picnic iOS approval</td></tr>
+        <tr><td>Firebase</td><td>4 weeks after Picnic iOS approval</td></tr>
+        <tr><td>Apple Developer</td><td>4 weeks after Picnic iOS approval</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="notes"><ul><li>The 4 weeks start when Apple approves Picnic on iOS. Before then, make sure someone on your side has Admin on each of these accounts.</li><li>The date support ends is still to be confirmed. Sign-off goes in the booklet once we've come off all four.</li></ul></aside>
+</section>
+
+<section data-layout="close" class="slide slide--dark" data-section="Closure">
+  <div class="logo" data-logo></div>
+  <h2>What's yours from here</h2>
+  <div class="rule"></div>
+  <div class="content">
+    <div class="stack">
+      <div class="item"><div class="num">01</div><div><div class="body-title">The apps</div><div class="body-text">Picnic and Motivo, on iOS and Android, from one codebase.</div></div></div>
+      <div class="item"><div class="num">02</div><div><div class="body-title">Releases</div><div class="body-text">Submitting, releasing and rolling back on both stores.</div></div></div>
+      <div class="item"><div class="num">03</div><div><div class="body-title">Push</div><div class="body-text">Both Firebase projects and the Apple push key.</div></div></div>
+      <div class="item"><div class="num">04</div><div><div class="body-title">Upkeep</div><div class="body-text">The checks, upgrades and keys in chapter 05.</div></div></div>
+    </div>
+  </div>
+
+  <aside class="notes"><ul><li>The repository and CI/CD setup are yours from handover, and both Firebase projects already belong to your team.</li><li>We keep access to the accounts on the last slide for 4 weeks after Apple approves Picnic on iOS, and then we come off them.</li></ul></aside>
+</section>
+
+<section data-layout="contact" class="slide slide--dark" data-section="Contact">
+  <div class="logo" data-logo></div>
+  <div class="contact">
+    <h1>Questions<span class="coral">??</span></h1>
+    <div class="contact-grid">
+      <div><span class="eyebrow">Contact</span><div class="body-text">Austin Joseph</div></div>
+      <div><span class="eyebrow">Email</span><div class="body-text">austin@shoreditchdesignstudio.com</div></div>
+      <div><span class="eyebrow">Web</span><div class="body-text">shoreditchdesign.com</div></div>
+    </div>
+  </div>
+</section>
+
+<script src="logo.js"></script>
+<script src="deck.js"></script>
+
+</body>
+</html>
