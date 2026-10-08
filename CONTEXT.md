@@ -1,6 +1,6 @@
 # Decks: working context
 
-Handover notes for picking this work up in a new session. Covers the 1st Central app handover deck and the changes made to the shared Hoxton slides template along the way. Last updated 7 October 2026 (repo reorganised for Vercel the same day).
+Handover notes for picking this work up in a new session. Covers the 1st Central app handover deck and the changes made to the shared Hoxton slides template along the way. Last updated 8 October 2026.
 
 ## Repo layout
 
@@ -19,14 +19,14 @@ decks/
       assets/                     screenshots and headshots
 ```
 
-Phases are named as Austin dictates them (discovery, handover, ...). A phase can hold several decks: handover will get `app/`, `build/` and `credentials/` for documents 1 to 3.
+Phases are named as Austin dictates them (discovery, handover, ...). A phase can hold several decks (`handover/app/` is document 1; documents 2 and 3 may get decks later).
 
 ## Publishing
 
 - Vercel serves `projects/` as plain static files. No build step, no install, no framework. Push to main and it deploys.
 - URL = folder path: `projects/2026/first-central/handover/app/` is served at `/2026/first-central/handover/app/`.
 - `.vercelignore` keeps `build.py`, all `.md` files and `tools/` out of the deployment. Unused files in `assets/` are still served, so delete them from the deck folder if they shouldn't be public.
-- `/` has no index page (404). Every response carries `X-Robots-Tag: noindex` and `Referrer-Policy: no-referrer`.
+- Live at https://decks-shoreditch.vercel.app (Vercel project imported from GitHub). `/` has no index page (404). Every response carries `X-Robots-Tag: noindex` and `Referrer-Policy: no-referrer`.
 - The URL names the client, so anyone with one link can guess others. Password protection can be added later if needed.
 - `index.html` is committed (`build.py` runs locally). Run `python3 build.py` before pushing.
 
@@ -64,15 +64,15 @@ Phases are named as Austin dictates them (discovery, handover, ...). A phase can
 - Who to contact slide: Andrew Burton (Founder and CEO, andrew@shoreditchdesignstudio.com), Sean Ayeltigah (Design Director, sean@shoreditchdesignstudio.com), Austin Joseph (Technical Project Manager, austin@shoreditchdesignstudio.com). Names, emails and headshots came from the `kudos` repo (`kudos/config/members.ts`). Headshots are 120px-wide pill shapes, vertically centred.
 - Contact slide: "Questions??" with the ?? in orange, Austin Joseph, austin@shoreditchdesignstudio.com.
 - Links slide: real URLs from the booklet are orange hyperlinks that open in a new tab. Picnic's store cells stay plain text (no public listing yet).
-- Slides 18 and 20 use full-resolution Firebase screenshots (`firebase-messaging.png`, `firebase-compose.png`). `image1.png` and `image2.png` are the old booklet crops and are no longer used. `image3.png` (App Store Connect) is still used and is low-res (602px); a sharper capture would help.
+- Slides 18, 20 and 28 use full-resolution screenshots (`firebase-messaging.png`, `firebase-compose.png`, `app-store-connect.png`, the last a 2000px capture of Picnic 1.0 waiting for review). The old booklet crops (`image1-3.png`) were deleted.
+- Cover date: 8 October 2026. Logo stays the Shoreditch mark.
 - Copy Austin wrote or approved that goes beyond the booklet (worth a final read): the notes on "Who to contact" (Austin first contact, Andrew and Sean for escalation), the App Store Connect lede ("set Manual release on the version page, before you submit"), and notes saying Shoreditch keeps account access for 4 weeks after Picnic iOS approval.
 
 ### Open items
 
-- Cover date still shows the booklet date (27 September 2026). Swap for the session date.
-- Logo is the Shoreditch mark. Not decided whether to use a 1st Central logo.
-- Feedbucket: the deck needs hosting at a public URL plus the Feedbucket embed snippet before feedback can be collected there. No Feedbucket MCP was connected in the original session. If hosting on Vercel, consider protection since it's client content.
-- Hoxton developer-processes deck (`sandbox/hoxton/developer-processes`) still has an older copy of deck.css/deck.js without the changes below.
+- Feedback comes in the thread, not Feedbucket. No embed needed.
+- Hoxton developer-processes deck (`sandbox/hoxton/developer-processes`) has older deck.css/deck.js. Austin is updating it himself.
+- Handover documents 2 (Build & Repository) and 3 (Credentials & Assets) don't need decks for now. Austin will confirm.
 
 ## Copy voice
 
@@ -87,7 +87,7 @@ Phases are named as Austin dictates them (discovery, handover, ...). A phase can
 
 ## Shared template: theshoreditchway
 
-The deck system is the `hoxton-slides` skill in `../theshoreditchway/skills/hoxton-slides/` (repo `shoreditchdesign/theshoreditchway`, deployed on Vercel, every push to main redeploys). `deck.css`, `deck.js` and `logo.js` are copied into each deck unchanged. Change them in theshoreditchway first, then copy into the deck. These changes were made there in this session (UNCOMMITTED at the time of writing, mixed with Austin's own earlier uncommitted edits):
+The deck system is the `hoxton-slides` skill in `../theshoreditchway/skills/hoxton-slides/` (repo `shoreditchdesign/theshoreditchway`, deployed on Vercel, every push to main redeploys). `deck.css`, `deck.js` and `logo.js` are copied into each deck unchanged. Change them in theshoreditchway first, then copy into the deck. These changes were made there (UNCOMMITTED in theshoreditchway as of 8 October 2026, mixed with Austin's own earlier edits; the deck's copies match that working copy exactly, so the deployed skill site is behind the deck):
 
 - **Presenter notes drawer** (deck.js): per-slide `<aside class="notes">`, hidden on the slide. A tab with a left-pointing chevron hides off the right edge and slides in when the cursor is within 48px of it. Click it or press N to open a 20vw drawer with the slide number, title and notes. The chevron in the drawer, N or Esc closes it. The slide rescales into the space to the left so the drawer never covers it.
 - **Contents titles**: headings with `<br>` no longer run words together in the index panel and notes title.
