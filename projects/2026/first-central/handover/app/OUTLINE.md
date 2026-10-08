@@ -2,7 +2,7 @@
 
 Source: `1st Central - Handover 1 - App Handover Booklet` (v1.0, 27 September 2026).
 Deck system: `theshoreditchway/skills/hoxton-slides`. Light slides by default, dark for the cover, dividers and the close.
-Screenshots from the booklet are in `assets/`: image1 (Firebase topic target), image2 (Firebase campaign), image3 (App Store Connect release).
+Screenshots are in `assets/`: firebase-messaging (Firebase topic target), firebase-compose (Firebase campaign), app-store-connect (App Store Connect release).
 
 How to read this:
 - **Slide** is the copy that goes on the slide.
@@ -25,7 +25,7 @@ Status: all copy is `draft` until we agree it.
 - Picnic & Motivo
 - App handover
 - How the apps work, and how you run them from here.
-- 27 September 2026 (swap for the session date)
+- 8 October 2026
 
 **Notes**
 - This is the first of three handover sessions. Today covers how the apps work day to day: changes, push, releases and upkeep.
@@ -266,7 +266,7 @@ Lede: Each app has its own Firebase project and its own broadcast list.
 
 ### 03. How phones join the list
 
-**Layout:** `split` (image1)
+**Layout:** `split` (firebase-messaging)
 
 **Slide**
 - You don't create the topic. The app does.
@@ -288,7 +288,7 @@ Lede: Each app has its own Firebase project and its own broadcast list.
 
 ### 03. Sending a broadcast, steps 5 to 7
 
-**Layout:** `split` (image2)
+**Layout:** `split` (firebase-compose)
 
 **Slide**
 5. Choose the topic — picnic-broadcast-all or motivo-broadcast-all.
@@ -390,7 +390,7 @@ Heading side: Apple release. Once your build has uploaded and finished processin
 
 ### 04. App Store Connect
 
-**Layout:** `split` (image3 on the left)
+**Layout:** `split` (app-store-connect on the left)
 
 **Slide**
 
@@ -769,6 +769,4 @@ Heading: What's yours from here
 
 ## Open questions
 
-- Session date for the cover. The booklet says 27 September 2026.
-- Logo: the Shoreditch mark, or 1st Central's?
-- Sharper screenshots of Firebase and App Store Connect would help. The ones in the booklet are 602px wide.
+None at the moment.

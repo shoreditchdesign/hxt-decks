@@ -107,7 +107,7 @@ def case(section, idx, heading, cols, ns=None, labels=('What happened', 'Why', '
 slide('cover', 'Cover', '''  <div class="cover">
     <h1>Picnic &amp; Motivo<br>App handover</h1>
     <p class="deck-sub">How the apps work, and how you run them from here.</p>
-    <p class="deck-sub" style="margin-top:40px;font-size:14px">27 September 2026</p>
+    <p class="deck-sub" style="margin-top:40px;font-size:14px">8 October 2026</p>
   </div>''', theme='dark', ns=[
     "This is the first of three handover sessions. Today covers how the apps work day to day: changes, push, releases and upkeep.",
     "The build and repository detail, and the credentials, each get their own session."])
@@ -252,7 +252,7 @@ roadmap('<span class="idx">04.</span>Apple release', 'Steps 06–09', 'Submittin
     "Sign it off — Once Apple approves, get the go-ahead internally, then release it yourself.",
     "Check it's live — Look at the App Store listing and run a quick check on the live app."], 6, flip=True, section=S,
     ns=["Manual release means Apple approving the update and the update going live are two separate decisions, which gives you a bit of breathing room."])
-split('04.', 'App Store Connect', 'image3.png', [
+split('04.', 'App Store Connect', 'app-store-connect.png', [
     "Select Manual release — Apple's approval then doesn't push the update live by itself.",
     "Release it yourself — Once your team signs the update off internally, release the approved version from App Store Connect."], 1,
     lede='This is where you set Manual release, on the version page, before you submit.',
