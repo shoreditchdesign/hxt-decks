@@ -386,7 +386,6 @@ Heading side: Apple release. Once your build has uploaded and finished processin
 9. Check it's live — Look at the App Store listing and run a quick check on the live app.
 
 **Notes**
-- Step 4 is the one that got us a rejection on Google, so it's worth doing on Apple too.
 - Manual release means Apple approving the update and the update going live are two separate decisions, which gives you a bit of breathing room.
 
 ### 04. App Store Connect
@@ -458,7 +457,7 @@ Heading side: Google release. Once you have the signed Android build (the .aab f
 **Layout:** `rows` (3)
 
 **Slide**
-1. Timing — Apple and Google review times vary, so build some slack into the release plan.
+1. Timing — Apple and Google review times vary, so build some slack into the release plan. For Motivo it took 15 days from first submission on iOS and 7 days on Android, and this can vary by time of year.
 2. Questions and rejections — Allow time for back and forth, especially for changes to privacy, permissions or sign-in, which get a closer look.
 3. Fixed dates — If the date matters, submit early and hold the release with Manual release or Managed publishing.
 
@@ -490,7 +489,7 @@ Heading side: Google release. Once you have the signed Android build (the .aab f
 | Rejection | App | What happened | How we fixed it |
 |---|---|---|---|
 | Apple 5.1.1(iv), tracking consent | Motivo iOS | Some analytics and marketing tracking still ran after the customer chose Reject All | We now wait for the tracking choice before the website loads, and we reviewed the cookies |
-| Google Play, reviewer access | Motivo Android | The reviewer couldn't sign in with the login we gave | We fixed the login and tested it on the live app |
+| Google Play, reviewer access | Motivo Android | The reviewer login details differed between the UAT and live environments | We updated the submission with the correct login details for the live environment |
 
 **Notes**
 - Both of these are now on the checklist on the next slide, so they shouldn't come back.
@@ -535,11 +534,11 @@ Lede: All of these sit with 1st Central, or whoever you name as engineering owne
 
 | Check | When |
 |---|---|
-| Apple and Google requirements | Before each release, and when they announce changes |
-| Capacitor and plugin updates | Every so often, and before any native work |
-| Signing and push keys | Before each release, and if a key or owner changes |
-| Dependencies and security alerts | Every so often, and before upgrading anything |
-| Live domains and in-app loading | After a domain, certificate or big website change |
+| Apple and Google requirements | Annually, ahead of Apple's April SDK deadline and Google's 31 August target API deadline |
+| Capacitor and plugin updates | Annually, following each Capacitor major release, and before any native development |
+| Signing and push keys | Annually, as Apple distribution certificates expire after one year, and on any change of key holder |
+| Dependencies and security alerts | Monthly, and before any dependency upgrade |
+| Live domains and in-app loading | At each TLS certificate renewal, and after any domain or major website change |
 
 ### 05. Upgrades and renewals
 
@@ -548,7 +547,7 @@ Lede: All of these sit with 1st Central, or whoever you name as engineering owne
 **Slide**
 1. Apple and Google rules — Both raise their minimums regularly. Check before each submission and update the app if needed.
 2. Capacitor and plugins — Plan upgrades like any other piece of work. Read the release notes first, then test both apps on both platforms.
-3. Signing — iOS signs automatically, but it's worth checking the certificates before each release. Keep the Android upload key somewhere safe, as you'll need it for every future release.
+3. Signing — iOS signs automatically, but it's worth checking the certificates before each release. Keep the Android upload key somewhere safe, as you'll need it for every future release. Both are part of the credentials pack we'll share shortly.
 
 **Notes**
 - After an upgrade, the things most likely to break are sign-in, push, tracking consent and how the website loads in the app.
@@ -560,7 +559,7 @@ Lede: All of these sit with 1st Central, or whoever you name as engineering owne
 **Layout:** `rows` (2)
 
 **Slide**
-1. Dependencies — Check Capacitor, plugins and other packages for security alerts every so often, and test both apps after any update, as nothing scans for this automatically yet.
+1. Dependencies — Check Capacitor, plugins and other packages for security alerts monthly, and test both apps after any update, as nothing scans for this automatically yet.
 2. Changing a domain — A new web address needs a new app build and store release, updated privacy and marketing links in both stores, and a certificate check on older Android phones.
 
 **Notes**

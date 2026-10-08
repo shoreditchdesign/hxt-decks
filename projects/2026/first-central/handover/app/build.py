@@ -161,7 +161,7 @@ slide('metrics', S, head('01.', 'Supported phones') + content(f'    <div class="
     ns=["iOS ships as an iPhone app only. There's no iPad version.",
         "Google raises the minimum build version every year. Check API 36 still meets it before the next Android release."], cls='metrics--ink')
 slide('table', S, head('01.', 'Where the apps point', "Both apps load the live websites. There's no separate test version of the app.") + content(table(
-    ['App', 'Loads'], [['Picnic', 'my-app.picnicinsurance.com'], ['Motivo', 'my-app.motivoinsurance.ai']]), '48px'),
+    ['App', 'Loads'], [['Picnic', LINK('my-app.picnicinsurance.com', 'https://my-app.picnicinsurance.com')], ['Motivo', LINK('my-app.motivoinsurance.ai', 'https://my-app.motivoinsurance.ai')]]), '48px'),
     ns=["This catches people out. Whatever you test in the app is the live site. See the build separation issue in chapter 06."])
 slide('table', S, head('01.', 'Links') + content(table(
     ['', 'Picnic', 'Motivo'],
@@ -251,8 +251,7 @@ roadmap('<span class="idx">04.</span>Apple release', 'Steps 06–09', 'Submittin
     "Keep an eye on it — Watch the status and answer any questions or rejections.",
     "Sign it off — Once Apple approves, get the go-ahead internally, then release it yourself.",
     "Check it's live — Look at the App Store listing and run a quick check on the live app."], 6, flip=True, section=S,
-    ns=["Step 4 is the one that got us a rejection on Google, so it's worth doing on Apple too.",
-        "Manual release means Apple approving the update and the update going live are two separate decisions, which gives you a bit of breathing room."])
+    ns=["Manual release means Apple approving the update and the update going live are two separate decisions, which gives you a bit of breathing room."])
 split('04.', 'App Store Connect', 'image3.png', [
     "Select Manual release — Apple's approval then doesn't push the update live by itself.",
     "Release it yourself — Once your team signs the update off internally, release the approved version from App Store Connect."], 1,
@@ -269,7 +268,7 @@ roadmap('<span class="idx">04.</span>Google release', 'Steps 06–09', 'Submitti
     "Keep an eye on it — Track it in Publishing overview.",
     "Publish — With Managed publishing on, approval doesn't go live by itself. Check the list, then hit Publish changes.",
     "Check it's live — Confirm the rollout and run a quick check on the live app."], 6, flip=True, section=S)
-statement(S, '04. Publish changes', "Publish changes sends out everything that's approved, not just your latest release.", theme='dark',
+statement(S, '04. Publish changes', "Publish changes sends out everything that's approved, not just <span class=\"coral\">your latest release</span>.", raw=True, theme='dark',
     ns=["This is the one I'd underline. If a listing change or an older release is sitting approved in the queue, it goes out too.",
         "Read the whole list in Publishing overview before you press the button."])
 slide('compare', S, head('04.', 'Holding a release') + content(compare(
@@ -278,7 +277,7 @@ slide('compare', S, head('04.', 'Holding a release') + content(compare(
                 'Managed publishing holds approved changes until you publish them.'], neg_b=False)),
     ns=["If the update is already fully live, fix web problems on the website. Native problems need a fixed build and a new release."])
 slide('rows', S, head('04.', 'Review times') + content(rows([
-    "Timing — Apple and Google review times vary, so build some slack into the release plan.",
+    "Timing — Apple and Google review times vary, so build some slack into the release plan. For Motivo it took 15 days from first submission on iOS and 7 days on Android, and this can vary by time of year.",
     "Questions and rejections — Allow time for back and forth, especially for changes to privacy, permissions or sign-in, which get a closer look.",
     "Fixed dates — If the date matters, submit early and hold the release with Manual release or Managed publishing."])),
     ns=["You can't schedule an approval, but you can get it approved early and then choose when it goes live."])
@@ -295,8 +294,8 @@ slide('table', S, head('04.', 'Rejections so far') + content(table(
     ['Rejection', 'App', 'What happened', 'How we fixed it'],
     [['Apple 5.1.1(iv), tracking consent', 'Motivo iOS', 'Some analytics and marketing tracking still ran after the customer chose Reject All',
       'We now wait for the tracking choice before the website loads, and we reviewed the cookies'],
-     ['Google Play, reviewer access', 'Motivo Android', "The reviewer couldn't sign in with the login we gave", 'We fixed the login and tested it on the live app']]), '48px'),
-    ns=["Both of these are now on the checklist on the next slide, so they shouldn't come back."])
+     ['Google Play, reviewer access', 'Motivo Android', 'The reviewer login details differed between the UAT and live environments', 'We updated the submission with the correct login details for the live environment']]), '48px'),
+    ns=["Both of these are now on the checklist on the next slide, so they shouldn't come back."], cls='table--airy')
 slide('table', S, head('04.', 'Before you submit') + content(table(
     ['Check', 'iOS', 'Android'],
     [['No tracking before consent, or after Reject All', '✓', ''], ['Cookie list checked, removed trackers gone from live', '✓', '✓'],
@@ -310,20 +309,24 @@ S = 'Maintenance'
 divider('05.', S, 'Ongoing checks, upgrades and renewals')
 slide('table', S, head('05.', 'What to check, and when', 'All of these sit with 1st Central, or whoever you name as engineering owner.') + content(table(
     ['Check', 'When'],
-    [['Apple and Google requirements', 'Before each release, and when they announce changes'],
-     ['Capacitor and plugin updates', 'Every so often, and before any native work'],
-     ['Signing and push keys', 'Before each release, and if a key or owner changes'],
-     ['Dependencies and security alerts', 'Every so often, and before upgrading anything'],
-     ['Live domains and in-app loading', 'After a domain, certificate or big website change']]), '40px'))
+    [['Apple and Google requirements', "Annually, ahead of Apple's April SDK deadline and Google's 31 August target API deadline"],
+     ['Capacitor and plugin updates', 'Annually, following each Capacitor major release, and before any native development'],
+     ['Signing and push keys', 'Annually, as Apple distribution certificates expire after one year, and on any change of key holder'],
+     ['Dependencies and security alerts', 'Monthly, and before any dependency upgrade'],
+     ['Live domains and in-app loading', 'At each TLS certificate renewal, and after any domain or major website change']]), '40px'),
+    ns=["Apple: from 28 April 2026, uploads must be built with Xcode 26 and the iOS 26 SDK. Apple moves this up every April.",
+        "Google: from 31 August 2026, new apps and updates must target API 36 (Android 16). Extensions run to 1 November. Google raises this every August.",
+        "Certificates: since 15 March 2026, public TLS certificates last 200 days at most, dropping to 100 days in March 2027 and 47 days in March 2029, so renewals will come round more often.",
+        "Capacitor and dependency timings are our recommendation rather than a platform rule."])
 slide('rows', S, head('05.', 'Upgrades and renewals') + content(rows([
     "Apple and Google rules — Both raise their minimums regularly. Check before each submission and update the app if needed.",
     "Capacitor and plugins — Plan upgrades like any other piece of work. Read the release notes first, then test both apps on both platforms.",
-    "Signing — iOS signs automatically, but it's worth checking the certificates before each release. Keep the Android upload key somewhere safe, as you'll need it for every future release."])),
+    "Signing — iOS signs automatically, but it's worth checking the certificates before each release. Keep the Android upload key somewhere safe, as you'll need it for every future release. Both are part of the credentials pack we'll share shortly."])),
     ns=["After an upgrade, the things most likely to break are sign-in, push, tracking consent and how the website loads in the app.",
         "Nothing is upgraded automatically today.",
         "Lose the Android key and you can't publish until Google resets it, which takes time. Expiry dates are in Document 3, upgrade steps in Document 2."])
 slide('rows', S, head('05.', 'Dependencies and domains') + content(rows([
-    "Dependencies — Check Capacitor, plugins and other packages for security alerts every so often, and test both apps after any update, as nothing scans for this automatically yet.",
+    "Dependencies — Check Capacitor, plugins and other packages for security alerts monthly, and test both apps after any update, as nothing scans for this automatically yet.",
     "Changing a domain — A new web address needs a new app build and store release, updated privacy and marketing links in both stores, and a certificate check on older Android phones."])),
     ns=["The domain one is easy to miss. The website address is built into the app, so a domain change isn't web-only.",
         "Automated dependency scanning would be a cheap win once the repository is on your side."])
@@ -435,10 +438,11 @@ page = f'''<!DOCTYPE html>
   .agenda--compact .agenda-item{{padding-block:var(--space-2)}}
   .case .body-text{{margin-top:var(--space-2)}}
   .table--dense table.grid td,.table--dense table.grid th{{padding-block:10px}}
+  .table--airy table.grid td{{padding-block:var(--space-3)}}
   .agenda-item .col-title{{font-size:19px}}
   .coral{{color:var(--coral)}}
-  a.link{{color:var(--coral);text-decoration:none}}
-  a.link:hover{{text-decoration:underline}}
+  a.link{{color:inherit;text-decoration:underline;text-underline-offset:3px;transition:color .15s ease}}
+  a.link:hover{{color:var(--coral)}}
   .metrics--ink .metric .value{{color:var(--ink)}}
   .slide[data-layout="team"] .content{{display:flex;align-items:center;padding-bottom:var(--space-6)}}
   .contacts{{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}}

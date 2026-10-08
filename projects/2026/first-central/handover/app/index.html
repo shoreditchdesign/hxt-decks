@@ -13,10 +13,11 @@
   .agenda--compact .agenda-item{padding-block:var(--space-2)}
   .case .body-text{margin-top:var(--space-2)}
   .table--dense table.grid td,.table--dense table.grid th{padding-block:10px}
+  .table--airy table.grid td{padding-block:var(--space-3)}
   .agenda-item .col-title{font-size:19px}
   .coral{color:var(--coral)}
-  a.link{color:var(--coral);text-decoration:none}
-  a.link:hover{text-decoration:underline}
+  a.link{color:inherit;text-decoration:underline;text-underline-offset:3px;transition:color .15s ease}
+  a.link:hover{color:var(--coral)}
   .metrics--ink .metric .value{color:var(--ink)}
   .slide[data-layout="team"] .content{display:flex;align-items:center;padding-bottom:var(--space-6)}
   .contacts{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
@@ -190,8 +191,8 @@
     <table class="grid">
       <thead><tr><th>App</th><th>Loads</th></tr></thead>
       <tbody>
-        <tr><td>Picnic</td><td>my-app.picnicinsurance.com</td></tr>
-        <tr><td>Motivo</td><td>my-app.motivoinsurance.ai</td></tr>
+        <tr><td>Picnic</td><td><a class="link" href="https://my-app.picnicinsurance.com" target="_blank" rel="noopener">my-app.picnicinsurance.com</a></td></tr>
+        <tr><td>Motivo</td><td><a class="link" href="https://my-app.motivoinsurance.ai" target="_blank" rel="noopener">my-app.motivoinsurance.ai</a></td></tr>
       </tbody>
     </table>
   </div>
@@ -433,7 +434,7 @@
       <div class="phase"><div class="phase-num">09</div><div class="body-title">Check it's live</div><div class="body-text">Look at the App Store listing and run a quick check on the live app.</div></div>
     </div>
   </div>
-  <aside class="notes"><ul><li>Step 4 is the one that got us a rejection on Google, so it's worth doing on Apple too.</li><li>Manual release means Apple approving the update and the update going live are two separate decisions, which gives you a bit of breathing room.</li></ul></aside>
+  <aside class="notes"><ul><li>Manual release means Apple approving the update and the update going live are two separate decisions, which gives you a bit of breathing room.</li></ul></aside>
 </section>
 
 <section data-layout="split" class="slide slide--light" data-section="Release management">
@@ -491,7 +492,7 @@
   <div class="logo" data-logo></div>
   <div class="statement">
     <span class="eyebrow">04. Publish changes</span>
-    <p>Publish changes sends out everything that's approved, not just your latest release.</p>
+    <p>Publish changes sends out everything that's approved, not just <span class="coral">your latest release</span>.</p>
   </div>
   <aside class="notes"><ul><li>This is the one I'd underline. If a listing change or an older release is sitting approved in the queue, it goes out too.</li><li>Read the whole list in Publishing overview before you press the button.</li></ul></aside>
 </section>
@@ -522,7 +523,7 @@
   <div class="rule"></div>
   <div class="content">
     <div class="rows">
-      <div class="row"><div class="num">01</div><div class="body-title">Timing</div><div class="body-text">Apple and Google review times vary, so build some slack into the release plan.</div></div>
+      <div class="row"><div class="num">01</div><div class="body-title">Timing</div><div class="body-text">Apple and Google review times vary, so build some slack into the release plan. For Motivo it took 15 days from first submission on iOS and 7 days on Android, and this can vary by time of year.</div></div>
       <div class="row"><div class="num">02</div><div class="body-title">Questions and rejections</div><div class="body-text">Allow time for back and forth, especially for changes to privacy, permissions or sign-in, which get a closer look.</div></div>
       <div class="row"><div class="num">03</div><div class="body-title">Fixed dates</div><div class="body-text">If the date matters, submit early and hold the release with Manual release or Managed publishing.</div></div>
     </div>
@@ -550,7 +551,7 @@
   <aside class="notes"><ul><li>Don't rebuild the app unless the fix is in the app. Listing info, reviewer access and website problems can all be fixed without a new build.</li></ul></aside>
 </section>
 
-<section data-layout="table" class="slide slide--light" data-section="Release management">
+<section data-layout="table" class="slide slide--light table--airy" data-section="Release management">
   <div class="logo" data-logo></div>
   <h2><span class="idx">04.</span>Rejections so far</h2>
   <div class="rule"></div>
@@ -559,7 +560,7 @@
       <thead><tr><th>Rejection</th><th>App</th><th>What happened</th><th>How we fixed it</th></tr></thead>
       <tbody>
         <tr><td>Apple 5.1.1(iv), tracking consent</td><td>Motivo iOS</td><td>Some analytics and marketing tracking still ran after the customer chose Reject All</td><td>We now wait for the tracking choice before the website loads, and we reviewed the cookies</td></tr>
-        <tr><td>Google Play, reviewer access</td><td>Motivo Android</td><td>The reviewer couldn't sign in with the login we gave</td><td>We fixed the login and tested it on the live app</td></tr>
+        <tr><td>Google Play, reviewer access</td><td>Motivo Android</td><td>The reviewer login details differed between the UAT and live environments</td><td>We updated the submission with the correct login details for the live environment</td></tr>
       </tbody>
     </table>
   </div>
@@ -608,15 +609,16 @@
     <table class="grid">
       <thead><tr><th>Check</th><th>When</th></tr></thead>
       <tbody>
-        <tr><td>Apple and Google requirements</td><td>Before each release, and when they announce changes</td></tr>
-        <tr><td>Capacitor and plugin updates</td><td>Every so often, and before any native work</td></tr>
-        <tr><td>Signing and push keys</td><td>Before each release, and if a key or owner changes</td></tr>
-        <tr><td>Dependencies and security alerts</td><td>Every so often, and before upgrading anything</td></tr>
-        <tr><td>Live domains and in-app loading</td><td>After a domain, certificate or big website change</td></tr>
+        <tr><td>Apple and Google requirements</td><td>Annually, ahead of Apple's April SDK deadline and Google's 31 August target API deadline</td></tr>
+        <tr><td>Capacitor and plugin updates</td><td>Annually, following each Capacitor major release, and before any native development</td></tr>
+        <tr><td>Signing and push keys</td><td>Annually, as Apple distribution certificates expire after one year, and on any change of key holder</td></tr>
+        <tr><td>Dependencies and security alerts</td><td>Monthly, and before any dependency upgrade</td></tr>
+        <tr><td>Live domains and in-app loading</td><td>At each TLS certificate renewal, and after any domain or major website change</td></tr>
       </tbody>
     </table>
   </div>
 
+  <aside class="notes"><ul><li>Apple: from 28 April 2026, uploads must be built with Xcode 26 and the iOS 26 SDK. Apple moves this up every April.</li><li>Google: from 31 August 2026, new apps and updates must target API 36 (Android 16). Extensions run to 1 November. Google raises this every August.</li><li>Certificates: since 15 March 2026, public TLS certificates last 200 days at most, dropping to 100 days in March 2027 and 47 days in March 2029, so renewals will come round more often.</li><li>Capacitor and dependency timings are our recommendation rather than a platform rule.</li></ul></aside>
 </section>
 
 <section data-layout="rows" class="slide slide--light" data-section="Maintenance">
@@ -627,7 +629,7 @@
     <div class="rows">
       <div class="row"><div class="num">01</div><div class="body-title">Apple and Google rules</div><div class="body-text">Both raise their minimums regularly. Check before each submission and update the app if needed.</div></div>
       <div class="row"><div class="num">02</div><div class="body-title">Capacitor and plugins</div><div class="body-text">Plan upgrades like any other piece of work. Read the release notes first, then test both apps on both platforms.</div></div>
-      <div class="row"><div class="num">03</div><div class="body-title">Signing</div><div class="body-text">iOS signs automatically, but it's worth checking the certificates before each release. Keep the Android upload key somewhere safe, as you'll need it for every future release.</div></div>
+      <div class="row"><div class="num">03</div><div class="body-title">Signing</div><div class="body-text">iOS signs automatically, but it's worth checking the certificates before each release. Keep the Android upload key somewhere safe, as you'll need it for every future release. Both are part of the credentials pack we'll share shortly.</div></div>
     </div>
   </div>
 
@@ -640,7 +642,7 @@
   <div class="rule"></div>
   <div class="content">
     <div class="rows">
-      <div class="row"><div class="num">01</div><div class="body-title">Dependencies</div><div class="body-text">Check Capacitor, plugins and other packages for security alerts every so often, and test both apps after any update, as nothing scans for this automatically yet.</div></div>
+      <div class="row"><div class="num">01</div><div class="body-title">Dependencies</div><div class="body-text">Check Capacitor, plugins and other packages for security alerts monthly, and test both apps after any update, as nothing scans for this automatically yet.</div></div>
       <div class="row"><div class="num">02</div><div class="body-title">Changing a domain</div><div class="body-text">A new web address needs a new app build and store release, updated privacy and marketing links in both stores, and a certificate check on older Android phones.</div></div>
     </div>
   </div>
