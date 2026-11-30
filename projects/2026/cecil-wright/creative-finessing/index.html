@@ -109,7 +109,7 @@ table { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1px
 th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--rule); font-size: var(--fs-table); line-height: var(--lh-table); overflow-wrap: break-word; }
 thead th { overflow-wrap: normal; background: var(--shade); color: var(--meta); font-size: var(--fs-cap); line-height: var(--lh-cap); border-bottom: 1px solid var(--rule); }
 tbody tr:nth-child(even) td { background: var(--zebra); }
-td.num, th.num { text-align: right; }
+td.num, th.num { text-align: right; white-space: nowrap; }
 td.item { font-weight: 700; }
 td .sub-note { display: block; font-weight: 400; color: var(--meta); margin-top: 4px; }
 td .ref { display: block; margin-top: 4px; font-size: var(--fs-cap); line-height: var(--lh-cap); font-weight: 700; letter-spacing: var(--track); text-transform: uppercase; color: var(--meta); }
@@ -187,7 +187,7 @@ figcaption .fig-n { color: var(--ink); }
 /* Fixed column widths (sum to the 1136px column) */
 .t-motion col.c-item { width: 15%; } .t-motion col.c-today { width: 22%; } .t-motion col.c-prop { width: 38%; } .t-motion col.c-status { width: 12%; } .t-motion col.c-open { width: 13%; }
 .t-polish col.p-item { width: 14%; } .t-polish col.p-before { width: 31%; } .t-polish col.p-now { width: 31%; } .t-polish col.p-status { width: 10%; } .t-polish col.p-open { width: 14%; }
-.t-cards col.c-n { width: 4%; } .t-cards col.c-card { width: 15%; } .t-cards col.c-today { width: 23%; } .t-cards col.c-prop { width: 34%; } .t-cards col.c-fam { width: 10%; } .t-cards col.c-open { width: 14%; }
+.t-cards col.c-n { width: 6%; } .t-cards col.c-card { width: 13%; } .t-cards col.c-today { width: 23%; } .t-cards col.c-prop { width: 34%; } .t-cards col.c-fam { width: 10%; } .t-cards col.c-open { width: 14%; }
 .t-sum col.c1 { width: 24%; } .t-sum col.c2 { width: 60%; } .t-sum col.c3 { width: 16%; }
 .t-fam col.f1 { width: 15%; } .t-fam col.f2 { width: 17%; } .t-fam col.f3 { width: 11%; } .t-fam col.f4 { width: 18%; } .t-fam col.f5 { width: 16%; } .t-fam col.f6 { width: 9%; } .t-fam col.f7 { width: 14%; }
 
