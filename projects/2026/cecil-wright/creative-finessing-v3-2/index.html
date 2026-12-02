@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Creative finessing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;700&display=swap">
+<style>
+/* Layout: one white sheet on cool grey paper, like a Word page on a desk. One column (1280px sheet, 72px inner padding) holds every block: text, tables and figures share the same left and right edges. */
+:root {
+  color-scheme: light;
+  --paper: #f2f3f5;      /* the desk */
+  --sheet: #ffffff;      /* the page */
+  --shade: #e9ebee;      /* table headers, media wells */
+  --zebra: #f7f8f9;      /* alternate table rows, much fainter than the header */
+  --rule: #dcdfe3;       /* every hairline */
+  --meta: #6b7078;       /* labels, captions, secondary text */
+  --ink: #1f2328;
+  --link: #0000EE;       /* classic link blue, links only */
+  --link-visited: #551A8B;
+  --austin: #C2410C;
+  --done: #15803D;    /* Round 1 feedback addressed and live */  /* Austin's replies to Round 1 feedback */
+  --live: #5b8a64; --proto: #b98a3e; --still: #a3a8b0;
+
+  --font: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fs-h1: 36px;   --lh-h1: 44px;
+  --fs-h2: 24px;   --lh-h2: 32px;
+  --fs-h3: 17px;   --lh-h3: 24px;
+  --fs-body: 15px; --lh-body: 22.5px;
+  --fs-table: 13.5px; --lh-table: 20px;
+  --fs-cap: 11px;  --lh-cap: 16px;
+  --track: 0.12em;
+
+  --sheet-max: 1280px;
+  --pad: 72px;
+  --s1: 8px; --s2: 12px; --s3: 16px; --s4: 24px; --s5: 32px; --s6: 48px; --s7: 64px;
+}
+
+* { box-sizing: border-box; }
+html, body { background: var(--paper); }
+body {
+  margin: 0; color: var(--ink); font-family: var(--font); font-weight: 400;
+  font-size: var(--fs-body); line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: var(--s6);
+}
+.sheet {
+  max-width: var(--sheet-max); margin-inline: auto; background: var(--sheet);
+  border: 1px solid var(--rule); padding: var(--pad);
+  display: grid; gap: 0; min-width: 0;
+}
+.sheet > * { min-width: 0; }
+
+/* Type: one scale, hierarchy by weight */
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 700; letter-spacing: -0.005em; text-wrap: balance; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 700; text-wrap: balance; display: flex; gap: var(--s3); align-items: baseline; }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 700; text-wrap: balance; display: flex; gap: var(--s2); align-items: baseline; }
+h2 .n, h3 .n { color: var(--meta); font-weight: 700; font-variant-numeric: tabular-nums; flex: none; }
+h4 { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 700; }
+p, li, dd, dt { font-size: var(--fs-body); line-height: var(--lh-body); }
+p { text-wrap: pretty; }
+.lede { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; }
+.prose p, .sub > p, .key > p, .intro { font-weight: 500; }
+.muted { color: var(--meta); }
+.cap, .label, th, figcaption .fig-n, .scroll-hint, .status, a.open .env, dt {
+  font-size: var(--fs-cap); line-height: var(--lh-cap); font-weight: 700;
+  letter-spacing: var(--track); text-transform: uppercase; color: var(--meta);
+}
+a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:visited { color: var(--link-visited); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* Cover */
+.cover { display: grid; gap: var(--s4); padding-bottom: var(--s6); }
+.cover-meta { display: grid; grid-template-columns: 200px minmax(0, 1fr); border-top: 1px solid var(--rule); margin-top: var(--s3); }
+.cover-meta dt, .cover-meta dd { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
+.cover-meta dt { padding-top: 13px; padding-bottom: 13px; }
+
+/* Contents */
+.contents-block { display: grid; gap: var(--s3); padding-block: var(--s5) var(--s6); border-top: 1px solid var(--rule); }
+.toc { list-style: none; padding: 0; display: grid; }
+.toc a { display: flex; align-items: baseline; gap: var(--s2); padding-block: 6px; color: var(--ink); text-decoration: none; }
+.toc .tn { width: 32px; flex: none; color: var(--meta); font-variant-numeric: tabular-nums; }
+.toc .tt { flex: none; }
+.toc .lead { flex: 1 1 auto; min-width: var(--s4); border-bottom: 1px dotted var(--meta); transform: translateY(-5px); }
+.toc .tr { flex: none; color: var(--meta); font-size: var(--fs-table); line-height: var(--lh-table); }
+.toc a:hover .tt { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Sections */
+section { display: grid; gap: var(--s4); padding-block: var(--s6); border-top: 1px solid var(--rule); }
+section > * { min-width: 0; }
+.sub { display: grid; gap: var(--s2); margin-top: var(--s4); }
+.prose { display: grid; gap: var(--s3); }
+
+/* Definition rows (principles, reasons) */
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
+.rows > li, .rows > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.rows p { color: var(--ink); }
+
+/* Tables */
+.tbl { display: grid; gap: var(--s2); min-width: 0; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.scroll-hint { display: none; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1px solid var(--rule); font-size: var(--fs-table); line-height: var(--lh-table); font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--rule); font-size: var(--fs-table); line-height: var(--lh-table); overflow-wrap: break-word; }
+thead th { overflow-wrap: normal; background: var(--shade); color: var(--meta); font-size: var(--fs-cap); line-height: var(--lh-cap); border-bottom: 1px solid var(--rule); }
+tbody tr:nth-child(even) td { background: var(--zebra); }
+td.num, th.num { text-align: right; white-space: nowrap; }
+td.item { font-weight: 700; }
+td .sub-note { display: block; font-weight: 400; color: var(--meta); margin-top: 4px; }
+td .ref { display: block; margin-top: 4px; font-size: var(--fs-cap); line-height: var(--lh-cap); font-weight: 700; letter-spacing: var(--track); text-transform: uppercase; color: var(--meta); }
+.meta-text { color: var(--meta); }
+
+/* Card inventory */
+.thumb { display: grid; gap: 6px; }
+.thumb .img { width: 56px; aspect-ratio: 4 / 5; background: var(--shade); border: 1px solid var(--rule); overflow: hidden; }
+.thumb .img.land { width: 80px; aspect-ratio: 16 / 10; }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb b { font-weight: 700; }
+.thumb .where { color: var(--meta); }
+.kv { display: block; }
+.kv + .kv { margin-top: 6px; }
+.t-cards .kv + .kv { margin-top: var(--s3); }
+.kv .k { display: block; font-size: var(--fs-cap); line-height: var(--lh-cap); font-weight: 700; letter-spacing: var(--track); text-transform: uppercase; color: var(--meta); }
+.prop { display: grid; gap: var(--s2); }
+.prop p { font-size: var(--fs-table); line-height: var(--lh-table); }
+.prop figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--sheet); }
+.prop .shot-prop img { width: auto; max-width: 100%; max-height: 360px; }
+.prop .shot, .prop .frame { margin: 0; }
+
+.idx { display: inline-block; margin-right: 8px; padding: 0 6px; border: 1px solid var(--rule); border-radius: 3px; font-size: var(--fs-cap); line-height: var(--lh-cap); font-weight: 700; letter-spacing: 0.06em; color: var(--meta); font-variant-numeric: tabular-nums; vertical-align: 2px; }
+
+/* Status: dot plus tracked caps, no pills */
+.status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--ink); }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--still); flex: none; }
+td .status { white-space: normal; align-items: baseline; }
+td .status::before { transform: translateY(-1px); }
+.status.live::before { background: var(--live); }
+.status.proto::before { background: var(--proto); }
+.status.review::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--proto); }
+
+/* Version changes (v3.2) */
+.changes { display: grid; gap: var(--s2); margin-top: var(--s3); }
+.changes .rows p { font-weight: 400; }
+.see-live a { font-weight: 700; }
+td .done-line { display: block; margin-top: 6px; color: var(--done); font-weight: 700; }
+td .reply-line, .prop p.meta-text.reply { display: block; margin-top: 6px; color: var(--austin); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
+.legend > span { display: inline-flex; gap: var(--s1); align-items: center; font-size: var(--fs-table); line-height: var(--lh-table); color: var(--meta); }
+
+/* Open links */
+.opens { display: grid; gap: var(--s2); justify-items: start; }
+.opens.inline { grid-auto-flow: column; justify-content: start; gap: var(--s4); }
+a.open { display: grid; gap: 2px; font-size: var(--fs-table); line-height: var(--lh-table); text-decoration: none; }
+a.open .t { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a.open .env { display: inline-flex; align-items: center; gap: 6px; }
+a.open .env::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--proto); }
+a.open[data-env="live"] .env::before { background: var(--live); }
+
+/* Figures */
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s4); }
+.figs .span { grid-column: 1 / -1; }
+figure { display: grid; gap: var(--s1); min-width: 0; align-content: start; }
+.frame { border: 1px solid var(--rule); background: var(--shade); aspect-ratio: 16 / 10; max-width: 100%; overflow: hidden; }
+.frame video, .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figcaption { display: grid; gap: 2px; font-size: var(--fs-table); line-height: var(--lh-table); color: var(--meta); }
+figcaption .fig-n { color: var(--ink); }
+
+/* Before and after */
+.ba-list { display: grid; gap: var(--s5); }
+.ba-imgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.ba-imgs.stack { grid-template-columns: minmax(0, 1fr); }
+.shot { border: 1px solid var(--rule); background: var(--sheet); overflow: hidden; max-width: 100%; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot.fit { display: grid; place-items: center; background: var(--shade); }
+.shot.fit img { width: auto; max-width: 100%; }
+
+/* Key proposal */
+.key { display: grid; gap: var(--s3); margin-top: var(--s4); }
+
+/* Next steps */
+.steps { list-style: none; padding: 0; counter-reset: s; border-top: 1px solid var(--rule); }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s4); padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.steps li::before { content: attr(data-n); color: var(--meta); font-size: var(--fs-body); line-height: var(--lh-body); font-variant-numeric: tabular-nums; }
+.steps li > div { display: grid; gap: 2px; }
+
+
+.doc-foot { display: grid; gap: var(--s1); padding-top: var(--s4); border-top: 1px solid var(--rule); }
+.doc-foot p { font-size: var(--fs-table); line-height: var(--lh-table); color: var(--meta); }
+
+/* Fixed column widths (sum to the 1136px column) */
+.t-motion col.c-item { width: 15%; } .t-motion col.c-today { width: 22%; } .t-motion col.c-prop { width: 38%; } .t-motion col.c-status { width: 12%; } .t-motion col.c-open { width: 13%; }
+.t-polish col.p-item { width: 14%; } .t-polish col.p-before { width: 31%; } .t-polish col.p-now { width: 31%; } .t-polish col.p-status { width: 10%; } .t-polish col.p-open { width: 14%; }
+.t-cards col.c-n { width: 6%; } .t-cards col.c-card { width: 13%; } .t-cards col.c-today { width: 23%; } .t-cards col.c-prop { width: 34%; } .t-cards col.c-fam { width: 10%; } .t-cards col.c-open { width: 14%; }
+.t-sum col.c1 { width: 24%; } .t-sum col.c2 { width: 60%; } .t-sum col.c3 { width: 16%; }
+.t-out col.o1 { width: 18%; } .t-out col.o2 { width: 22%; } .t-out col.o3 { width: 14%; } .t-out col.o4 { width: 46%; }
+.t-fam col.f1 { width: 15%; } .t-fam col.f2 { width: 17%; } .t-fam col.f3 { width: 11%; } .t-fam col.f4 { width: 18%; } .t-fam col.f5 { width: 16%; } .t-fam col.f6 { width: 9%; } .t-fam col.f7 { width: 14%; }
+
+/* ROUND2 CSS START */
+.t-new col.n1 { width: 17%; } .t-new col.n2 { width: 37%; } .t-new col.n3 { width: 16%; } .t-new col.n4 { width: 14%; } .t-new col.n5 { width: 16%; }
+.rec { display: grid; gap: 6px; justify-items: start; text-decoration: none; }
+.rec .img { display: grid; place-items: center; width: 120px; aspect-ratio: 16 / 10; background: var(--shade); border: 1px solid var(--rule); overflow: hidden; }
+.rec img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rec .t { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.frame.placeholder { display: grid; place-items: center; }
+.new-figs figcaption .ask { display: block; margin-top: 4px; color: var(--ink); font-weight: 500; }
+.new-figs figcaption .ask .k { display: block; font-size: var(--fs-cap); line-height: var(--lh-cap); font-weight: 700; letter-spacing: var(--track); text-transform: uppercase; color: var(--meta); }
+@media (max-width: 600px) { .t-new { min-width: 860px; } }
+/* ROUND2 CSS END */
+@media (max-width: 600px) {
+  body { padding-left: 0; padding-right: 0; padding-block: 0; }
+  .sheet { border-inline: 0; padding-block: var(--s6); padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .scroll-hint { display: block; }
+  .t-sum { min-width: 760px; }
+  .t-motion { min-width: 980px; }
+  .t-polish { min-width: 980px; }
+  .t-cards { min-width: 1040px; }
+  .t-fam { min-width: 800px; }
+  .t-out { min-width: 820px; }
+  .figs, .ba-imgs { grid-template-columns: minmax(0, 1fr); }
+  .rows > li, .rows > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .cover-meta { grid-template-columns: 128px minmax(0, 1fr); }
+  .opens.inline { grid-auto-flow: row; }
+  .toc .tr { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <!-- Cover -->
+  <header class="cover">
+    <p class="label">Cecil Wright · Design proposal</p>
+    <h1>Creative finessing</h1>
+    <p class="lede">With every page of the site now in place, we've looked at it as a whole, at how it moves, how its cards behave and how its type reads. This document sets out the refinements that bring every part of it to the same level of calm and polish, and where each one can be seen.</p>
+    <p class="lede">Much of it draws on the Camper &amp; Nicholsons site. Where the interaction patterns seen there, or on other comparable sites, now feel dated or overused, we've tried newer ones instead, so the site feels current for 2027.</p>
+    <p><a class="preview-cta" href="https://176485-cecil-wright-git-fix-creative-parallax-cecil-wright.vercel.app" target="_blank" rel="noopener">View the preview site</a></p>
+    <dl class="cover-meta">
+      <dt>Prepared for</dt><dd>Cecil Wright</dd>
+      <dt>Prepared by</dt><dd>Shoreditch Design Studio</dd>
+      <dt>Date</dt><dd>2 December 2026</dd>
+      <dt>Preview site</dt><dd><a href="https://176485-cecil-wright-git-fix-creative-parallax-cecil-wright.vercel.app" target="_blank" rel="noopener">View the preview site</a></dd>
+      <dt>Version</dt><dd>3.2 · 2 December 2026 <span class="muted">(3.1 · 29 November 2026)</span></dd>
+      <dt>Document status</dt><dd>For sign-off</dd>
+    </dl>
+    <div class="changes">
+      <p class="label">What's changed in version 3.2</p>
+      <ul class="rows">
+        <li><p>New since your feedback: eight new touches to how the site moves, set out at the top of this document with a recording of each.</p></li>
+        <li><p>Everything from your Round 1 feedback is now live on the site.</p></li>
+        <li><p>Your Round 1 feedback is recorded against every item you commented on, with the outcome for each: approved, changed as you asked, kept with our reasoning, or reverted. Table 1.2 brings them together in one place.</p></li>
+        <li><p>Changed as you asked: the section and card row fades now clear from the top down, the hero copy arrives as one block, the yacht card name rises with the price and specification fading in beneath it, the destination tabs drop the hint in favour of an underlined name, the image card tint is lighter, and the gradients go back to the original.</p></li>
+        <li><p>Reverted as you asked: the accordion spacing, and the search close button, which goes back to its "Close" label with the word closer to the cross.</p></li>
+        <li><p>Kept, with our reasoning: parallax stays off on phones, the menu links stay quick while the drop-down opens more slowly, and every card text link follows one rule across the site. </p></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Contents -->
+  <nav class="contents-block" aria-label="Contents">
+    <p class="label">Contents</p>
+    <ol class="toc">
+      <li><a href="#new-touches"><span class="tn">N</span><span class="tt">New touches since your feedback</span><span class="lead"></span><span class="tr">Table N · Figures N1 to N8</span></a></li>
+      <li><a href="#summary"><span class="tn">1</span><span class="tt">Summary</span><span class="lead"></span><span class="tr">Tables 1.1 and 1.2</span></a></li>
+      <li><a href="#motion"><span class="tn">2</span><span class="tt">Motion language</span><span class="lead"></span><span class="tr">Table 2.1 · Figures 2.1 to 2.8</span></a></li>
+      <li><a href="#cards"><span class="tn">3</span><span class="tt">Card consolidation and inventory</span><span class="lead"></span><span class="tr">Tables 3.1 and 3.2 · Figures 3.1 to 3.4</span></a></li>
+      <li><a href="#type"><span class="tn">4</span><span class="tt">Typography and polish</span><span class="lead"></span><span class="tr">Table 4.1 · Figures 4.1 to 4.7</span></a></li>
+      <li><a href="#next"><span class="tn">5</span><span class="tt">Next steps</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- ROUND2 START -->
+  <section id="new-touches">
+    <h2>New touches since your feedback</h2>
+    <div class="prose">
+      <p>Alongside your Round 1 feedback, we've added a set of new touches to how the site moves, to give it more depth and a more layered, editorial feel. They follow the same principles as the motion language in section 2, and visitors who've asked their device for less motion see none of them.</p>
+    </div>
+    <div class="tbl">
+      <p class="scroll-hint">Scroll the table sideways</p>
+      <div class="table-wrap">
+        <table class="t-new">
+          <colgroup><col class="n1"><col class="n2"><col class="n3"><col class="n4"><col class="n5"></colgroup>
+          <thead><tr><th>Item</th><th>What it does</th><th>Status</th><th>Where to see it</th><th>Recording</th></tr></thead>
+          <tbody>
+            <tr><td class="item"><span class="idx">N1</span>Page transitions<span class="ref">Figure N1</span></td><td>The new page slides up over the one you were on, calmly over about 1.6 seconds, while the navigation stays still.</td><td><span class="status proto">Preview site</span></td><td>Every page</td><td><a class="rec" href="media/round2-01-page-transitions-desktop.mp4" target="_blank" rel="noopener" aria-label="Play the recording of Page transitions"><span class="img"><img src="media/round2-01-page-transitions-desktop.jpg" alt="" loading="lazy"></span><span class="t">Play recording</span></a></td></tr><tr><td class="item"><span class="idx">N2</span>Heading reveal<span class="ref">Figure N2</span></td><td>Section headings fill in letter by letter as you scroll down to them.</td><td><span class="status proto">Preview site</span></td><td>Charter, Home</td><td><a class="rec" href="media/round2-02-heading-reveal-desktop.mp4" target="_blank" rel="noopener" aria-label="Play the recording of Heading reveal"><span class="img"><img src="media/round2-02-heading-reveal-desktop.jpg" alt="" loading="lazy"></span><span class="t">Play recording</span></a></td></tr><tr><td class="item"><span class="idx">N3</span>Layered hero<span class="ref">Figure N3</span></td><td>The next section slides up over a pinned, full-bleed hero, which drifts gently and darkens.</td><td><span class="status proto">Preview site</span></td><td>Yacht pages, e.g. Kismet; Home</td><td><a class="rec" href="media/round2-03-layered-hero-desktop.mp4" target="_blank" rel="noopener" aria-label="Play the recording of Layered hero"><span class="img"><img src="media/round2-03-layered-hero-desktop.jpg" alt="" loading="lazy"></span><span class="t">Play recording</span></a></td></tr><tr><td class="item"><span class="idx">N4</span>Image depth<span class="ref">Figure N4</span></td><td>Images in the floating images block and the two-up promo cards drift slowly inside their frames. Desktop only; on phones they stay still to keep scrolling smooth.</td><td><span class="status proto">Preview site</span></td><td>Mediterranean</td><td><a class="rec" href="media/round2-04-image-depth-desktop.mp4" target="_blank" rel="noopener" aria-label="Play the recording of Image depth"><span class="img"><img src="media/round2-04-image-depth-desktop.jpg" alt="" loading="lazy"></span><span class="t">Play recording</span></a></td></tr><tr><td class="item"><span class="idx">N5</span>Curtain reveal<span class="ref">Figure N5</span></td><td>Those same images unfurl from the top like a curtain as they come into view.</td><td><span class="status proto">Preview site</span></td><td>Mediterranean</td><td><a class="rec" href="media/round2-05-curtain-reveal-desktop.mp4" target="_blank" rel="noopener" aria-label="Play the recording of Curtain reveal"><span class="img"><img src="media/round2-05-curtain-reveal-desktop.jpg" alt="" loading="lazy"></span><span class="t">Play recording</span></a></td></tr><tr><td class="item"><span class="idx">N6</span>Staggered cards<span class="ref">Figure N6</span></td><td>Cards in a row come in one by one, about 0.2 seconds apart, each clearing from the top down.</td><td><span class="status proto">Preview site</span></td><td>Build, Discover</td><td><a class="rec" href="media/round2-06-staggered-cards-desktop.mp4" target="_blank" rel="noopener" aria-label="Play the recording of Staggered cards"><span class="img"><img src="media/round2-06-staggered-cards-desktop.jpg" alt="" loading="lazy"></span><span class="t">Play recording</span></a></td></tr><tr><td class="item"><span class="idx">N7</span>Navigation<span class="ref">Figure N7</span></td><td>Transparent over the hero and the top band of every page, turning solid once you scroll past. The menu panel grows down from behind the bar as one surface.</td><td><span class="status proto">Preview site</span></td><td>Every page, e.g. Sales search</td><td><a class="rec" href="media/round2-07-navigation-desktop.mp4" target="_blank" rel="noopener" aria-label="Play the recording of Navigation"><span class="img"><img src="media/round2-07-navigation-desktop.jpg" alt="" loading="lazy"></span><span class="t">Play recording</span></a></td></tr><tr><td class="item"><span class="idx">N8</span>Signature<span class="ref">Figure N8</span></td><td>Chris&#x27;s signature on the About page writes itself as you reach it.</td><td><span class="status proto">Preview site</span></td><td>About</td><td><a class="rec" href="media/round2-08-signature-desktop.mp4" target="_blank" rel="noopener" aria-label="Play the recording of Signature"><span class="img"><img src="media/round2-08-signature-desktop.jpg" alt="" loading="lazy"></span><span class="t">Play recording</span></a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table N · New touches since your feedback</p>
+    </div>
+    <div class="figs new-figs">
+      <figure id="n1"><div class="frame"><video src="media/round2-01-page-transitions-desktop.mp4" poster="media/round2-01-page-transitions-desktop.jpg" muted loop playsinline preload="none" aria-label="Recording: Page transitions"></video></div><figcaption><span class="fig-n">Figure N1 · Page transitions</span><a href="media/round2-01-page-transitions-phone.mp4" target="_blank" rel="noopener">Phone recording</a></figcaption></figure><figure id="n2"><div class="frame"><video src="media/round2-02-heading-reveal-desktop.mp4" poster="media/round2-02-heading-reveal-desktop.jpg" muted loop playsinline preload="none" aria-label="Recording: Heading reveal"></video></div><figcaption><span class="fig-n">Figure N2 · Heading reveal</span><a href="media/round2-02-heading-reveal-phone.mp4" target="_blank" rel="noopener">Phone recording</a></figcaption></figure><figure id="n3"><div class="frame"><video src="media/round2-03-layered-hero-desktop.mp4" poster="media/round2-03-layered-hero-desktop.jpg" muted loop playsinline preload="none" aria-label="Recording: Layered hero"></video></div><figcaption><span class="fig-n">Figure N3 · Layered hero</span><a href="media/round2-03-layered-hero-phone.mp4" target="_blank" rel="noopener">Phone recording</a></figcaption></figure><figure id="n4"><div class="frame"><video src="media/round2-04-image-depth-desktop.mp4" poster="media/round2-04-image-depth-desktop.jpg" muted loop playsinline preload="none" aria-label="Recording: Image depth"></video></div><figcaption><span class="fig-n">Figure N4 · Image depth</span></figcaption></figure><figure id="n5"><div class="frame"><video src="media/round2-05-curtain-reveal-desktop.mp4" poster="media/round2-05-curtain-reveal-desktop.jpg" muted loop playsinline preload="none" aria-label="Recording: Curtain reveal"></video></div><figcaption><span class="fig-n">Figure N5 · Curtain reveal</span><a href="media/round2-05-curtain-reveal-promo-desktop.mp4" target="_blank" rel="noopener">Two-up promo cards recording</a> · <a href="media/round2-05-curtain-reveal-phone.mp4" target="_blank" rel="noopener">Phone recording</a></figcaption></figure><figure id="n6"><div class="frame"><video src="media/round2-06-staggered-cards-desktop.mp4" poster="media/round2-06-staggered-cards-desktop.jpg" muted loop playsinline preload="none" aria-label="Recording: Staggered cards"></video></div><figcaption><span class="fig-n">Figure N6 · Staggered cards</span><a href="media/round2-06-staggered-cards-phone.mp4" target="_blank" rel="noopener">Phone recording</a></figcaption></figure><figure id="n7"><div class="frame"><video src="media/round2-07-navigation-desktop.mp4" poster="media/round2-07-navigation-desktop.jpg" muted loop playsinline preload="none" aria-label="Recording: Navigation"></video></div><figcaption><span class="fig-n">Figure N7 · Navigation</span><a href="media/round2-07-navigation-phone.mp4" target="_blank" rel="noopener">Phone recording</a></figcaption></figure><figure id="n8"><div class="frame"><video src="media/round2-08-signature-desktop.mp4" poster="media/round2-08-signature-desktop.jpg" muted loop playsinline preload="none" aria-label="Recording: Signature"></video></div><figcaption><span class="fig-n">Figure N8 · Signature</span><a href="media/round2-08-signature-phone.mp4" target="_blank" rel="noopener">Phone recording</a></figcaption></figure>
+    </div>
+  </section>
+<!-- ROUND2 END -->
+
+  
+
+  
+
+  <!-- 1. Summary -->
+  <section id="summary">
+    <h2><span class="n">1</span>Summary</h2>
+    <div class="prose">
+      <p>Creative finessing covers three areas. Each item in this document has an Open link, so it can be seen on the live site as well as in the recordings. The new touches can be browsed on the preview site, with no login needed.</p>
+      <p><a class="preview-cta" href="https://176485-cecil-wright-git-fix-creative-parallax-cecil-wright.vercel.app" target="_blank" rel="noopener">View the preview site</a></p>
+    </div>
+    <div class="tbl">
+      <p class="scroll-hint">Scroll the table sideways</p>
+      <div class="table-wrap">
+        <table class="t-sum">
+          <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+          <thead><tr><th>Area</th><th>What changes</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="item">2 · Motion language</td><td>One calm way of moving across every page, with smooth scrolling, gentle parallax, sections that fade in from a soft blur, card rows that clear from the top down, and a directional mega menu.</td><td><span class="status live">Live</span></td></tr>
+            <tr><td class="item">3 · Cards</td><td>The site's 15 kinds of card brought into three families, each with one rule for what is clickable, how it is labelled and how it responds to hover.</td><td><span class="status live">Live</span></td></tr>
+            <tr><td class="item">4 · Typography and polish</td><td>Line height, a secondary text colour and a set of small interface details, tuned against the real content.</td><td><span class="status live">Live</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 1.1 · Summary of the three areas</p>
+    </div>
+    <div class="legend" aria-label="Link key">
+      <span><span class="status live">Live</span> On the site now</span>
+      <span><span class="status proto">Preview site</span> On the preview site for you to review</span>
+    </div>
+
+    <div class="sub"><h3><span class="n">1.1</span>Your Round 1 feedback</h3><p class="muted">Every item you commented on in version 3.1, with the outcome and our note where there is one. Every item below is now live on the site, and each one we changed or reverted as you asked is marked Done. C02 and C06 had no comments and are live as proposed.</p></div>
+    <div class="tbl">
+      <p class="scroll-hint">Scroll the table sideways</p>
+      <div class="table-wrap">
+        <table class="t-out">
+          <colgroup><col class="o1"><col class="o2"><col class="o3"><col class="o4"></colgroup>
+          <thead><tr><th>Item</th><th>Your feedback</th><th>Outcome</th><th>What changes, and our note</th></tr></thead>
+          <tbody>
+            <tr><td class="item"><span class="idx">M1</span>Smooth scrolling</td><td>"Yes, like this apply."</td><td><b>Approved</b></td><td>Smooth scrolling stays as shown.</td></tr>
+            <tr><td class="item"><span class="idx">M2</span>Gentle image parallax</td><td>Likes it; asked why it doesn't show on phones.</td><td><b>Kept</b></td><td>Parallax stays on larger screens and off on phones.<span class="reply-line">Parallax and smooth scrolling are very tricky on phones, Safari especially, which is notoriously unreliable with screen sizing, and parallax over heavy images really hurts mobile performance. We're running the mobile performance work separately, as the focus so far has been desktop, so we recommend keeping it off on phones.</span></td></tr>
+            <tr><td class="item"><span class="idx">M3</span>Section fade with blur</td><td>Fade from top to bottom rather than left to right; the third floating image appears abruptly.</td><td><b>Changed as you asked</b></td><td>Sections now clear from the top edge down, a touch slower and with a lighter blur. The floating images keep their own fade, which starts as each one reaches its point on screen.<span class="reply-line">The floating images fade in as each one reaches a set point on screen. A screen recording at a steady, linear scroll makes that look abrupt, but at a natural scroll pace it doesn't.</span><span class="done-line">Done: now live, sections clear from the top down and the floating images fade in as each reaches its point on screen.</span></td></tr>
+            <tr><td class="item"><span class="idx">M4</span>Card rows</td><td>Likes it; asked for it to load top down in the same way.</td><td><b>Changed as you asked</b></td><td>Each card in a row clears from the top down, with the same reveal as the sections (M3).<span class="done-line">Done: now live, each card row clears from the top down.</span></td></tr>
+            <tr><td class="item"><span class="idx">M5</span>Mega menu, directional</td><td>Likes it; the drop-down and movements are still too fast and erratic.</td><td><b>Changed on desktop</b></td><td>The drop-down drawer opens more slowly on desktop. The links and feature cards inside it stay as quick as they are now.<span class="reply-line">The navigation is the most-used element on a site, and people use it quickly because they know where they're going: they skim, point and jump. Slowing all of it down makes it feel clunky, so we've slowed the drawer as it opens and kept the links themselves responsive.</span><span class="done-line">Done: now live, the drawer opens more slowly on desktop.</span></td></tr>
+            <tr><td class="item"><span class="idx">M6</span>Hero opening</td><td>Image loading is fine; the copy should load slower and softer, as one block from the top down.</td><td><b>Changed as you asked</b></td><td>The image still opens from dark with its slow zoom. After a short pause, the heading, description and buttons arrive together as one block, clearing from the top down, a little slower than before.<span class="done-line">Done: now live, the hero copy arrives as one block after a short pause.</span></td></tr>
+            <tr><td class="item"><span class="idx">M7</span>Yacht card hover</td><td>The gradient is better on today's; slower, with the name moving up, the specification and price fading in, and all of it reversing on leave.</td><td><b>Changed as you asked</b></td><td>On hover the yacht name rises and the price and specification fade in beneath it as one group. When the pointer leaves, they fade and the name drops back, leaving the image. The image crossfade stays, and the gradient goes back to the original.<span class="done-line">Done: now live, the name rises and the price and specification fade in, reversing when the pointer leaves.</span></td></tr>
+            <tr><td class="item"><span class="idx">M8</span>Destination tabs</td><td>The hint cheapens it and the phone arrow isn't pretty; underline the destination name when its cycle reaches it.</td><td><b>Changed as you asked</b></td><td>The "Click to explore" hint and the phone arrow are gone. The active destination's name is underlined when its cycle reaches it, and on hover an underline and a small arrow fade in beside the name, in place of the separate "Learn more". On the Discover destination list the heading moves up as one piece when the description shows. On the Charter experiences gallery the active copy fades up in place.<span class="done-line">Done: now live, the destination name is underlined as its cycle reaches it.</span></td></tr>
+            <tr><td class="item"><span class="idx">FA</span>3.1 A · Image cards</td><td>Agrees; a lighter tint on hover, and the label underlined.</td><td><b>Changed as you asked</b></td><td>The hover tint is lighter, and the labels take the same animated underline as the main navigation links. Cards with pill buttons link through their pills, and only the pills react on hover.<span class="done-line">Done: now live, a lighter tint and the navigation underline on every image card label.</span></td></tr>
+            <tr><td class="item"><span class="idx">FB</span>3.1 B · Yacht cards</td><td>Slower, softer fade on hover, reversing on leave; the whole card is the link.</td><td><b>Changed as you asked</b></td><td>As M7. The whole card stays the link.<span class="done-line">Done: now live, as M7.</span></td></tr>
+            <tr><td class="item"><span class="idx">FC</span>3.1 C · Editorial and team</td><td>The call to action visible and underlined, with some movement; perhaps underlining on interaction, like the main navigation.</td><td><b>Kept, refined</b></td><td>One rule for every card with a text link: the link is always visible, and on hover it takes the animated underline, with a lighter tint and a slight zoom on the image. The whole card is clickable.<span class="done-line">Done: now live, the link stays visible and underlines on hover.</span></td></tr>
+            <tr><td class="item"><span class="idx">C01</span>Yacht card</td><td>Slower and smoother, as Camper &amp; Nicholsons; the same on the home page Cinematic cards; remove the builder.</td><td><b>Changed as you asked</b></td><td>As M7 on yacht cards. On the home page Cinematic cards, the builder line comes off.<span class="done-line">Done: now live on yacht cards, and the builder line is off the home page Cinematic cards.</span></td></tr>
+            <tr><td class="item"><span class="idx">C03</span>Card grid, "Beyond the yacht"</td><td>"Explore" should rise in on hover, slowly, underlined.</td><td><b>Changed as you asked</b></td><td>At rest the card shows its title and text. On hover the copy rises and the underlined label slides in slowly. On touch screens the label always shows.<span class="done-line">Done: now live, the copy rises and the underlined label slides in on hover.</span></td></tr>
+            <tr><td class="item"><span class="idx">C04</span>Shipyard and designer card</td><td>Treat as the yachts, with an underlined call to action moving in slowly.</td><td><b>Changed as you asked</b></td><td>As C03: title and text at rest, and on hover the copy rises and the underlined label slides in.<span class="done-line">Done: now live, as C03.</span></td></tr>
+            <tr><td class="item"><span class="idx">C05</span>Destination list card</td><td>Yes; close the gap, a lighter tint and a slower hover.</td><td><b>Changed as you asked</b></td><td>A lighter tint on hover, with the label taking the navigation underline.<span class="done-line">Done: now live, a lighter tint and the navigation underline.</span></td></tr>
+            <tr><td class="item"><span class="idx">C07</span>Nearby location card</td><td>Needed on mobile; close the gap to the name and underline the call to action.</td><td><b>Changed as you asked</b></td><td>The label and arrow sit closer to the destination name, on desktop and phones, and take the navigation underline on hover.<span class="done-line">Done: now live, the label sits close to the name and underlines on hover.</span></td></tr>
+            <tr><td class="item"><span class="idx">C08</span>Two-up promo card</td><td>"We can feature two pills when required."</td><td><b>Approved</b></td><td>Pill buttons show wherever they're set in Studio, two where needed, and the card links only through them, so only the pills react on hover. Where either card in a pair has two buttons, both keep the pill buttons.<span class="done-line">Done: now live, two pills show where they're set.</span></td></tr>
+            <tr><td class="item"><span class="idx">C09</span>Marketing gallery card</td><td>Stick to the current treatment, as the pill is too big; underline the call to action and show it's clickable.</td><td><b>Reverted, with the underline</b></td><td>The tag comes off and the city stays as the serif heading, as before, with the address in the secondary colour beneath. "Get in touch" takes the navigation underline on hover.<span class="done-line">Done: now live, the city as the serif heading and "Get in touch" underlined on hover.</span></td></tr>
+            <tr><td class="item"><span class="idx">C10</span>Featured Perspective and event</td><td>Yes; a lighter tint and a slightly slower hover.</td><td><b>Changed, pill buttons only</b></td><td>The featured Perspective and Event cards keep their "Read more" and "Discover" pill buttons and link only through them, with no whole-card link and no card-wide tint or zoom.<span class="done-line">Done: now live, the pill buttons are the links and the only part that reacts on hover.</span></td></tr>
+            <tr><td class="item"><span class="idx">C11</span>Perspective, Curates and Experience</td><td>Prefers the live version, with the link underlined and a little action on hover.</td><td><b>Kept as before, with the underline</b></td><td>The card keeps its original design. "Read article" is always visible and takes the animated underline on hover, with the lighter tint and slight zoom (see 3.1 C).<span class="done-line">Done: now live, the link stays visible and underlines on hover.</span></td></tr>
+            <tr><td class="item"><span class="idx">C12</span>Related news and press</td><td>Remove the date altogether.</td><td><b>Changed as you asked</b></td><td>The date comes off; it stays on the article itself. Otherwise as C11.<span class="done-line">Done: now live, the date is off the card.</span></td></tr>
+            <tr><td class="item"><span class="idx">C13</span>Team profile card</td><td>As above.</td><td><b>Changed as you asked</b></td><td>The same rule as C11: "Show more" is always visible and takes the animated underline on hover.<span class="done-line">Done: now live, "Show more" stays visible and underlines on hover.</span></td></tr>
+            <tr><td class="item"><span class="idx">C14</span>Menu promo card</td><td>Yes; the call to action underlined, a lighter tint, and the whole block clickable.</td><td><b>Changed as you asked</b></td><td>A lighter tint, the label underlined on hover, and the whole card clickable.<span class="done-line">Done: now live, a lighter tint, the label underlined and the whole card clickable.</span></td></tr>
+            <tr><td class="item"><span class="idx">3.3</span>Team and Perspective cards become link-led</td><td>"Yes, this better apply, it's much clearer and obvious."</td><td><b>Approved</b></td><td>Applied with the card text link rule in 3.1 C.</td></tr>
+            <tr><td class="item"><span class="idx">T1</span>Line height</td><td>"Happy with this. Maintain what's live."</td><td><b>Approved</b></td><td>Stays as it is on the live site.</td></tr>
+            <tr><td class="item"><span class="idx">T2</span>Secondary text colour</td><td>"Happy with this. Maintain what's live."</td><td><b>Approved</b></td><td>Stays as it is on the live site.</td></tr>
+            <tr><td class="item"><span class="idx">T3</span>Secondary button hover</td><td>Too subtle to see.</td><td><b>Changed as you asked</b></td><td>The hover fill is a step stronger, including on the "Follow us" button.<span class="done-line">Done: now live, a stronger fill on hover.</span></td></tr>
+            <tr><td class="item"><span class="idx">T4</span>Accordions and yacht specifications</td><td>Prefers the previous version, with the title closer to the text.</td><td><b>Reverted</b></td><td>Back to the previous spacing.<span class="done-line">Done: now live, the text sits close under each opened heading again.</span></td></tr>
+            <tr><td class="item"><span class="idx">T5</span>Search close button</td><td>Revert to what we had before, with the word "Close" slightly closer to the cross.</td><td><b>Reverted</b></td><td>Back to the "Close" label with a small cross, at regular weight, with the word closer to the cross, on every search.<span class="done-line">Done: now live, "Close" with a small cross on every search.</span></td></tr>
+            <tr><td class="item"><span class="idx">T6</span>Footer icons</td><td>"Yes, approved."</td><td><b>Approved</b></td><td>Stays as it is on the live site.</td></tr>
+            <tr><td class="item"><span class="idx">T7</span>Sharper hero images</td><td>Noted.</td><td><b>Noted</b></td><td>No change.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 1.2 · Your Round 1 feedback, outcomes and our notes</p>
+    </div>
+  </section>
+
+  <!-- 2. Motion -->
+  <section id="motion">
+    <h2><span class="n">2</span>Motion language</h2>
+    <div class="prose">
+      <p>Editorial websites rely on a unified motion language as part of their brand, in how elements fade in, how they appear, and how interaction patterns such as parallax, custom cursors and tooltips work together. Made consistent, these add up to one motion language. The site feels smoother to use, and the art direction, imagery and video chosen for it do the heavy lifting.</p>
+    </div>
+
+    <div class="sub"><h3><span class="n">2.1</span>Principles</h3></div>
+    <ul class="rows">
+      <li><h4><span class="idx">P1</span>Calm and premium</h4><p>Movement is slow enough to feel considered, and it draws the visitor into a more immersive experience.</p></li>
+      <li><h4><span class="idx">P2</span>Opacity and blur, nothing sliding</h4><p>Content fades in and sharpens from a soft blur. We avoid large vertical transitions; where an element moves at all, it is a slight nudge of no more than 2% of its own height.</p></li>
+      <li><h4><span class="idx">P3</span>One fade per group</h4><p>Editorial pages group many typographic elements together. Our hero, for instance, has an eyebrow, a heading, a sub-description, a description and a pair of buttons; staggered, that is five elements appearing one by one. Instead, the fade is applied to groups, such as headers, card content, card grids and so on.</p></li>
+      <li><h4><span class="idx">P4</span>Easing</h4><p>Easing sets how quickly elements enter and settle into place. We use a gentle ease-in curve that slows over 1.4 seconds, so nothing lands abruptly, in line with other premium luxury websites.</p></li>
+      <li><h4><span class="idx">P5</span>Respects reduced motion</h4><p>Visitors who've asked their device for less motion see content straight away, with no fades, zoom or parallax.</p></li>
+      <li><h4><span class="idx">P6</span>Parallax</h4><p>Parallax runs across the whole site on larger screens, to give it more dimension. In the full-bleed sections the media scrolls within its frame, so the sections with a solid background colour appear layered on top, an effect known in web design as masking. It pairs well with smooth scrolling, a staple of luxury and editorial websites.</p></li>
+    </ul>
+
+    <div class="sub"><h3><span class="n">2.2</span>Motion patterns</h3></div>
+    <div class="tbl">
+      <p class="scroll-hint">Scroll the table sideways</p>
+      <div class="table-wrap">
+        <table class="t-motion">
+          <colgroup><col class="c-item"><col class="c-today"><col class="c-prop"><col class="c-status"><col class="c-open"></colgroup>
+          <thead><tr><th>Item</th><th>Before</th><th>Now</th><th>Status</th><th>Open</th></tr></thead>
+          <tbody>
+            <tr><td class="item"><span class="idx">M1</span>Smooth scrolling<span class="ref">Figure 2.1</span></td><td>The page steps in jumps on a mouse wheel.</td><td><div class="prop"><p>The page glides with a touch of easing on a mouse wheel or trackpad.</p><p>Gives long pages such as the home page a more fluid, unhurried rhythm.</p><figure><div class="frame"><video src="media/motion-smooth-scroll.mp4" poster="media/motion-smooth-scroll.jpg" muted loop playsinline preload="none" aria-label="Recording: scrolling down the home page with smooth scrolling"></video></div>
+        <figcaption><span class="fig-n">Figure 2.1 · Smooth scrolling</span>Scrolling down the home page.</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/"><span class="t">Home</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="item"><span class="idx">M2</span>Gentle image parallax<span class="ref">Figure 2.2</span></td><td>Full-width photography scrolls with the page.</td><td><div class="prop"><p>Full-width photography drifts slightly slower than the page. On phones the images stay still.</p><p>Adds depth without drawing attention to itself.</p><p class="meta-text reply">Parallax stays off on phones; see Table 1.2.</p><figure><div class="frame"><video src="media/motion-parallax.mp4" poster="media/motion-parallax.jpg" muted loop playsinline preload="none" aria-label="Recording: scrolling the This is Joy page past four full-width images that drift gently"></video></div>
+        <figcaption><span class="fig-n">Figure 2.2 · Gentle image parallax</span>The full-width hero and four full-width images on the This is Joy page.</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/campaigns/joy"><span class="t">This is Joy</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="item"><span class="idx">M3</span>Section fade with blur<span class="ref">Figure 2.3</span></td><td>Sections appear with differing effects, or none.</td><td><div class="prop"><p>Each section clears from the top edge down in one soft fade, a touch slower and with a lighter blur. Photography stays solid; only the copy around it softens in. The floating images fade in as each one reaches its point on screen.</p><p>One consistent arrival, read as a section rather than a sequence of parts.</p><figure><div class="frame"><video src="media/motion-section-fade.mp4" poster="media/motion-section-fade.jpg" muted loop playsinline preload="none" aria-label="Recording: sections on the Mediterranean page fading in from a soft blur, through the dark sections with cards"></video></div><div class="frame" style="margin-top:12px"><video src="media/motion-section-fade-discover.mp4" poster="media/motion-section-fade-discover.jpg" muted loop playsinline preload="none" aria-label="Recording: the card feeds on the Discover page fading in, in light and dark sections"></video></div>
+        <figcaption><span class="fig-n">Figure 2.3 · Section fade with blur</span>Top, the Mediterranean page from the floating images down through the dark sections with cards. Bottom, the card feeds on the Discover page in light and dark sections.</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/destinations/mediterranean"><span class="t">Mediterranean</span><span class="env">Live now</span></a><a class="open" data-env="live" data-path="/discover"><span class="t">Discover</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="item"><span class="idx">M4</span>Card rows<span class="ref">Figure 2.4</span></td><td>Cards in a row appear all at once.</td><td><div class="prop"><p>Each row of cards clears from the top down with the same soft fade as the sections, row by row.</p><p>A light sense of rhythm without slowing anyone down.</p><figure><div class="frame"><video src="media/motion-card-stagger.mp4" poster="media/motion-card-stagger.jpg" muted loop playsinline preload="none" aria-label="Recording: a row of three cards appearing one after another"></video></div>
+        <figcaption><span class="fig-n">Figure 2.4 · Card rows</span>A row of cards arriving from the top down.</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/discover"><span class="t">Discover</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="item"><span class="idx">M5</span>Mega menu, directional<span class="ref">Figure 2.5</span></td><td>Each menu panel swaps in on its own.</td><td><div class="prop"><p>On desktop the drop-down drawer opens more slowly and softly. Moving between Charter, Sales and Build, the links follow the direction you moved in and the feature cards fade in turn, as quickly as before.</p><p>The menu feels like one panel changing, not three panels swapping.</p><figure><div class="frame"><video src="media/motion-mega-menu.mp4" poster="media/motion-mega-menu.jpg" muted loop playsinline preload="none" aria-label="Recording: moving across Charter, Sales and Build in the menu"></video></div>
+        <figcaption><span class="fig-n">Figure 2.5 · Mega menu, directional</span>Moving across Charter, Sales and Build.</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/"><span class="t">Home, open the menu</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="item"><span class="idx">M6</span>Hero opening<span class="ref">Figure 2.6</span></td><td>The hero image opens from dark with a slow, slight zoom, and the headline fades in as one block.</td><td><div class="prop"><p>The image opening stays as it is. After a short pause, the heading, description and buttons arrive together as one block, clearing from the top down, a little slower than before.</p><p>It already sets the tone we want everywhere else.</p><figure><div class="frame"><video src="media/motion-hero.mp4" poster="media/motion-hero.jpg" muted loop playsinline preload="none" aria-label="Recording: the home page hero opening from dark"></video></div>
+        <figcaption><span class="fig-n">Figure 2.6 · Hero opening</span>The home page hero.</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/"><span class="t">Home</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="item"><span class="idx">M7</span>Yacht card hover<span class="ref">Figure 2.7</span></td><td>The price and specification fade up together, and the cover image crossfades to the rollover video or second photograph.</td><td><div class="prop"><p>At rest the title sits on the card&#39;s bottom edge. On hover the yacht name rises and the price and specification fade in beneath it as one group, slower and smoother. When the pointer leaves, they fade and the name drops back, leaving the image. Both take 0.7 seconds on a gentle ease, the image crossfade stays, and the gradient along the base of the card stays as before. No zoom on top, so the photography stays the focus.</p><p>A calmer hover that matches the motion language, with the yacht's details arriving as one block.</p><figure><div class="frame"><video src="media/cards-yacht-hover-v4.mp4" poster="media/cards-yacht-hover-v4.jpg" muted loop playsinline preload="none" aria-label="Recording: yacht card hover on the charter search page"></video></div>
+        <figcaption><span class="fig-n">Figure 2.7 · Yacht card hover</span>Yacht cards on the charter search page.</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/charter/search"><span class="t">Charter search</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="item"><span class="idx">M8</span>Destination tabs<span class="ref">Figure 2.8</span></td><td>The active destination tab shows a separate "Learn more" link floating beneath it.</td><td><div class="prop"><p>The destination name itself is the link. The active destination's name is underlined when its cycle reaches it, and on hover an underline and a small arrow fade in beside the name, in place of the separate "Learn more". The heading moves up as one piece when the description shows, and back down when it goes. There is no "Click to explore" hint and no arrow on phones. On the Charter experiences gallery the active copy fades up in place instead.</p><p>One clear way in, without a second link competing with the tabs.</p><figure><div class="frame"><video src="media/tabs-tooltip-proposed.mp4" poster="media/tabs-tooltip-proposed.jpg" muted loop playsinline preload="none" aria-label="Recording: the destination tabs on the home page, the active name underlined on its cycle, and an underline and small arrow on hover"></video></div>
+        <figcaption><span class="fig-n">Figure 2.8 · Destination tabs</span>The home page destination tabs. Also on the Charter page and the Alaska experience page.</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/"><span class="t">Home, Remarkable destinations</span><span class="env">Live now</span></a></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 2.1 · Motion patterns, before and now</p>
+    </div>
+
+  </section>
+
+  <!-- 3. Cards -->
+  <section id="cards">
+    <h2><span class="n">3</span>Card consolidation and inventory</h2>
+    <div class="prose">
+      <p>Across the site, we have about 15 different card types. To ensure there is consistency across how these are animated and viewed, we've classified them into three families. Each family behaves a certain way, but also ties into the overarching motion language, so that no two cards in different parts of the website behave differently if they're designed the same way.</p>
+      <p>Bringing them under a few simple rules means the visitor learns how cards work once and can rely on it everywhere. Section 3.1 shows the consolidated families, and 3.2 the detailed card inventory.</p>
+    </div>
+
+    <div class="sub"><h3><span class="n">3.1</span>Consolidation into families</h3><p class="muted">The card types are grouped into three families. Each family has one rule for what is clickable, how it is labelled and how it responds to hover. Section 3.2 lists every card and the family it belongs to.</p></div>
+    <div class="tbl">
+      <p class="scroll-hint">Scroll the table sideways</p>
+      <div class="table-wrap">
+        <table class="t-fam">
+          <colgroup><col class="f1"><col class="f2"><col class="f3"><col class="f4"><col class="f5"><col class="f6"><col class="f7"></colgroup>
+          <thead><tr><th>Family</th><th>Card types</th><th>Clickable area</th><th>Label</th><th>Hover</th><th>Arrow</th><th>Touch and reduced motion</th></tr></thead>
+          <tbody>
+            <tr><td class="item"><span class="idx">FA</span>A · Image cards</td><td>03 to 10, 14 <span class="sub-note">Card grid, shipyard, destination, landmark event, nearby, two-up promo, marketing gallery, featured, menu promo</span></td><td>Whole card. Cards with pill buttons (two-up promo, featured) link only through their pills.</td><td>One always-visible text label ("Learn more", "Discover", "Enquire"), worded per section.<span class="sub-note">The card grid and shipyard cards (C03, C04) are the exception: the label slides in on hover, and always shows on touch screens.</span></td><td>The image takes a lighter tint and zooms very slightly, and the label takes the navigation underline. On cards with pill buttons only the pills react.</td><td>Yes, shared style</td><td>No hover on touch. With reduced motion the tint stays and the zoom goes.</td></tr>
+            <tr><td class="item"><span class="idx">FB</span>B · Yacht cards</td><td>01, 02 <span class="sub-note">Yacht card, yacht promo grid</span></td><td>Whole card</td><td>None, as the yacht name and photograph are the link</td><td>Slower crossfade to the rollover video or second photograph; the name rises and the price and specification fade in beneath it, reversing on leave. No zoom.</td><td>No</td><td>No hover on touch; details stay readable at rest. With reduced motion, no crossfade.</td></tr>
+            <tr><td class="item"><span class="idx">FC</span>C · Editorial and team, link-led</td><td>11 to 13 <span class="sub-note">Perspective, Curates, Experience, related news, events, team profile</span></td><td>Whole card, with the text link as the visible call to action</td><td>"Read article", "Read press", "Show more", always visible<span class="sub-note">Perspective, Curates and Experience cards keep their original design. The date comes off news and press cards.</span></td><td>The link takes the animated underline, with a lighter tint and slight zoom on the image. No lift and no background change.</td><td>Yes, shared style</td><td>Works the same on touch, since nothing depends on hover.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 3.1 · The three card families and the rules for each</p>
+    </div>
+
+
+    <div class="sub"><h3><span class="n">3.2</span>Card inventory</h3><p class="muted">Each thumbnail and still is the card as it is on the live site now, at desktop size. Before describes how each card behaved ahead of these changes; Now is what is live.</p></div>
+    <div class="tbl">
+      <p class="scroll-hint">Scroll the table sideways</p>
+      <div class="table-wrap">
+        <table class="t-cards">
+          <colgroup><col class="c-n"><col class="c-card"><col class="c-today"><col class="c-prop"><col class="c-fam"><col class="c-open"></colgroup>
+          <thead><tr><th class="num">#</th><th>Card</th><th>Before</th><th>Now</th><th>Family</th><th>Open</th></tr></thead>
+          <tbody>
+            <tr><td class="num">C01</td><td><div class="thumb"><div class="img"><img src="media/card-01.jpg" alt="Yacht card for Kismet" loading="lazy"></div><b>Yacht card</b><span class="where">/sales, /charter, /charter/<wbr>search, /destinations, yacht pages</span></div></td><td><span class="kv"><span class="k">Clickable</span>Whole card</span><span class="kv"><span class="k">Label</span>None</span><span class="kv"><span class="k">Hover</span>Price and specification fade up, favourite heart appears, crossfade to the second image, vignette</span><span class="kv"><span class="k">Arrow</span>No</span></td><td><div class="prop"><p>Whole card. Slower crossfade to the rollover video or second photograph; the name rises and the price and specification fade in beneath it, then reverse when the pointer leaves. On the home page Cinematic cards, the builder line comes off. No zoom and no label, as the yacht name and photograph are the link.<span class="sub-note">The light vignette on hover stays, to keep the details readable over the photograph.</span></p><figure class="shot-prop"><img src="media/proposed-01.jpg" alt="Card 01 on the live site" loading="lazy"><figcaption><span class="fig-n">Live · card 01</span></figcaption></figure></div></td><td>B · Yacht</td><td><div class="opens"><a class="open" data-env="live" data-path="/charter/search"><span class="t">Charter search</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="num">C02</td><td><div class="thumb"><div class="img"><img src="media/card-02.jpg" alt="Yacht promo grid card for Kokomo" loading="lazy"></div><b>Yacht promo grid card</b><span class="where">/, /charter, /sales, /build</span></div></td><td><span class="kv"><span class="k">Clickable</span>Whole card</span><span class="kv"><span class="k">Label</span>None on yachts; "Read article", "Join us" on editorial items</span><span class="kv"><span class="k">Hover</span>As the yacht card</span><span class="kv"><span class="k">Arrow</span>Editorial items only</span></td><td><div class="prop"><p>Yacht items behave as the yacht card. Editorial items in the same grid take the image card rule, with an always-visible label and arrow.</p><figure class="shot-prop"><img src="media/proposed-02.jpg" alt="Card 02 on the live site" loading="lazy"><figcaption><span class="fig-n">Live · card 02</span></figcaption></figure></div></td><td>B · Yacht</td><td><div class="opens"><a class="open" data-env="live" data-path="/charter"><span class="t">Charter</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="num">C03</td><td><div class="thumb"><div class="img"><img src="media/card-03.jpg" alt="Card grid card, Cecil Wright Perspectives" loading="lazy"></div><b>Card grid, "Beyond the yacht"</b><span class="where">/, /sales, /charter, /build</span></div></td><td><span class="kv"><span class="k">Clickable</span>Whole card</span><span class="kv"><span class="k">Label</span>"Learn more", on hover only</span><span class="kv"><span class="k">Hover</span>Darkening</span><span class="kv"><span class="k">Arrow</span>No</span></td><td><div class="prop"><p>Whole card. At rest the card shows its title and text. On hover the copy rises and the underlined label slides in, and the image takes a lighter tint and zooms very slightly. On touch screens the label always shows.</p><figure class="shot-prop"><img src="media/proposed-03.jpg" alt="Card 03 on the live site" loading="lazy"><figcaption><span class="fig-n">Live · card 03</span></figcaption></figure></div></td><td>A · Image</td><td><div class="opens"><a class="open" data-env="live" data-path="/"><span class="t">Home</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="num">C04</td><td><div class="thumb"><div class="img"><img src="media/card-04.jpg" alt="Shipyard carousel card, Abeking and Rasmussen" loading="lazy"></div><b>Shipyard and designer carousel card</b><span class="where">/build, /build/<wbr>designers</span></div></td><td><span class="kv"><span class="k">Clickable</span>Whole card</span><span class="kv"><span class="k">Label</span>"Learn more", on hover only</span><span class="kv"><span class="k">Hover</span>Vignette</span><span class="kv"><span class="k">Arrow</span>No</span></td><td><div class="prop"><p>Whole card. As C03: title and text at rest, and on hover the copy rises and the underlined label slides in. A lighter tint and slight zoom replace the vignette.</p><figure class="shot-prop"><img src="media/proposed-04.jpg" alt="Card 04 on the live site" loading="lazy"><figcaption><span class="fig-n">Live · card 04</span></figcaption></figure></div></td><td>A · Image</td><td><div class="opens"><a class="open" data-env="live" data-path="/build"><span class="t">Build</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="num">C05</td><td><div class="thumb"><div class="img land"><img src="media/card-05.jpg" alt="Destination list card, Mediterranean" loading="lazy"></div><b>Destination list card</b><span class="where">/destinations, destination pages, /discover, /charter/<wbr>experiences</span></div></td><td><span class="kv"><span class="k">Clickable</span>Whole card</span><span class="kv"><span class="k">Label</span>"Learn more", always visible</span><span class="kv"><span class="k">Hover</span>Vignette</span><span class="kv"><span class="k">Arrow</span>Yes</span></td><td><div class="prop"><p>Whole card. Label and arrow stay as they are. A lighter tint and slight zoom replace the vignette, and the label takes the navigation underline on hover.</p><figure class="shot-prop"><img src="media/proposed-05.jpg" alt="Card 05 on the live site" loading="lazy"><figcaption><span class="fig-n">Live · card 05</span></figcaption></figure></div></td><td>A · Image</td><td><div class="opens"><a class="open" data-env="live" data-path="/destinations"><span class="t">Destinations</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="num">C06</td><td><div class="thumb"><div class="img"><img src="media/card-06.jpg" alt="Landmark event card, Antigua" loading="lazy"></div><b>Landmark event card</b><span class="where">/events, /charter/<wbr>experiences</span></div></td><td><span class="kv"><span class="k">Clickable</span>Whole card</span><span class="kv"><span class="k">Label</span>"Enquire", always visible</span><span class="kv"><span class="k">Hover</span>Vignette</span><span class="kv"><span class="k">Arrow</span>Yes</span></td><td><div class="prop"><p>Whole card. "Enquire" and arrow stay, and the label takes the navigation underline on hover. A lighter tint and slight zoom replace the vignette.</p><figure class="shot-prop"><img src="media/proposed-06.jpg" alt="Card 06 on the live site" loading="lazy"><figcaption><span class="fig-n">Live · card 06</span></figcaption></figure></div></td><td>A · Image</td><td><div class="opens"><a class="open" data-env="live" data-path="/events"><span class="t">Events</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="num">C07</td><td><div class="thumb"><div class="img"><img src="media/card-07.jpg" alt="Nearby location card, Mediterranean" loading="lazy"></div><b>Nearby location card</b><span class="where">Charter and sales yacht pages</span></div></td><td><span class="kv"><span class="k">Clickable</span>Whole card</span><span class="kv"><span class="k">Label</span>None</span><span class="kv"><span class="k">Hover</span>None</span><span class="kv"><span class="k">Arrow</span>No</span></td><td><div class="prop"><p>Whole card. Gains an always-visible label with the arrow, sitting close to the destination name, and the image card hover, so it reads as clickable.</p><figure class="shot-prop"><img src="media/proposed-07.jpg" alt="Card 07 on the live site" loading="lazy"><figcaption><span class="fig-n">Live · card 07</span></figcaption></figure></div></td><td>A · Image</td><td><div class="opens"><a class="open" data-env="live" data-path="/charter/kismet"><span class="t">Kismet</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="num">C08</td><td><div class="thumb"><div class="img"><img src="media/card-08.jpg" alt="Two-up promo card, Antigua Charter Yacht Meeting" loading="lazy"></div><b>Two-up promo card</b><span class="where">/, /about, /discover, /build</span></div></td><td><span class="kv"><span class="k">Clickable</span>Button only</span><span class="kv"><span class="k">Label</span>"Discover", always visible</span><span class="kv"><span class="k">Hover</span>None</span><span class="kv"><span class="k">Arrow</span>Yes</span></td><td><div class="prop"><p>Pill buttons stay wherever they're set in Studio, and the card links only through its pills. On hover only the pills react. Where either card in a pair has two buttons, both keep the pill buttons so the pair stays consistent.</p><figure class="shot-prop"><img src="media/proposed-08.jpg" alt="Card 08 on the live site, the promo pair at the foot of the About page" loading="lazy"><figcaption><span class="fig-n">Live · card 08</span>The promo pair at the foot of a page. Cannes Lions has two buttons, so both cards keep the pill buttons.</figcaption></figure></div></td><td>A · Image</td><td><div class="opens"><a class="open" data-env="live" data-path="/about"><span class="t">About</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="num">C09</td><td><div class="thumb"><div class="img"><img src="media/card-09.jpg" alt="Marketing gallery card, London office" loading="lazy"></div><b>Marketing gallery card, "Where to find us"</b><span class="where">/about, /campaigns/<wbr>joy</span></div></td><td><span class="kv"><span class="k">Clickable</span>Button only</span><span class="kv"><span class="k">Label</span>"Get in touch", always visible</span><span class="kv"><span class="k">Hover</span>Vignette, although the card itself isn't clickable</span><span class="kv"><span class="k">Arrow</span>Yes</span></td><td><div class="prop"><p>The whole card is the one link, so its hover matches what a click does. The city stays as the serif heading, as before, with no tag above it. The address stays in the secondary colour, and "Get in touch" stays always visible with the arrow and takes the navigation underline on hover. A lighter tint and slight zoom.</p><figure class="shot-prop"><img src="media/proposed-09.jpg" alt="Card 09 on the live site" loading="lazy"><figcaption><span class="fig-n">Live · card 09</span></figcaption></figure></div></td><td>A · Image</td><td><div class="opens"><a class="open" data-env="live" data-path="/about"><span class="t">About</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="num">C10</td><td><div class="thumb"><div class="img land"><img src="media/card-10.jpg" alt="Featured Perspective, Driven to Extremes" loading="lazy"></div><b>Featured Perspective and featured event</b><span class="where">/curates, /events</span></div></td><td><span class="kv"><span class="k">Clickable</span>Image and button</span><span class="kv"><span class="k">Label</span>"Read more", "Discover", always visible</span><span class="kv"><span class="k">Hover</span>None</span><span class="kv"><span class="k">Arrow</span>Yes</span></td><td><div class="prop"><p>The "Read more" and "Discover" pill buttons stay, and the card links only through them, with no whole-card link and no card-wide tint or zoom.</p><figure class="shot-prop"><img src="media/proposed-10.jpg" alt="Card 10 on the live site" loading="lazy"><figcaption><span class="fig-n">Live · card 10</span></figcaption></figure></div></td><td>A · Image</td><td><div class="opens"><a class="open" data-env="live" data-path="/curates"><span class="t">Curates</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="num">C11</td><td><div class="thumb"><div class="img"><img src="media/card-11.jpg" alt="Perspective card, Sparkling Stars" loading="lazy"></div><b>Perspective, Curates and Experience card</b><span class="where">/curates, /discover, event pages</span></div></td><td><span class="kv"><span class="k">Clickable</span>Whole card</span><span class="kv"><span class="k">Label</span>"Read article", on hover only</span><span class="kv"><span class="k">Hover</span>Cream background fills the card, button slides up</span><span class="kv"><span class="k">Arrow</span>No</span></td><td><div class="prop"><p>Link-led. The card keeps its original design. "Read article" is always visible and takes the animated underline on hover, with a lighter tint and slight zoom on the image. No background change.</p><figure class="shot-prop"><img src="media/proposed-11.jpg" alt="Card 11 on the live site" loading="lazy"><figcaption><span class="fig-n">Live · card 11</span></figcaption></figure></div></td><td>C · Link-led</td><td><div class="opens"><a class="open" data-env="live" data-path="/curates"><span class="t">Curates</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="num">C12</td><td><div class="thumb"><div class="img"><img src="media/card-12.jpg" alt="Related press card, This Elegant Perini Navi" loading="lazy"></div><b>Related news and press card</b><span class="where">/discover, /campaigns/<wbr>joy</span></div></td><td><span class="kv"><span class="k">Clickable</span>Whole card</span><span class="kv"><span class="k">Label</span>"Read press", "Read perspective", on hover only</span><span class="kv"><span class="k">Hover</span>Background fill, label slides up</span><span class="kv"><span class="k">Arrow</span>Yes</span></td><td><div class="prop"><p>Link-led. The label is always visible and takes the animated underline on hover. No background change.<span class="sub-note">The date comes off; it stays on the article itself.</span></p><figure class="shot-prop"><img src="media/proposed-12.jpg" alt="Card 12 on the live site" loading="lazy"><figcaption><span class="fig-n">Live · card 12</span></figcaption></figure></div></td><td>C · Link-led</td><td><div class="opens"><a class="open" data-env="live" data-path="/discover"><span class="t">Discover</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="num">C13</td><td><div class="thumb"><div class="img"><img src="media/card-13.jpg" alt="Team profile card, Chris Cecil-Wright" loading="lazy"></div><b>Team profile card</b><span class="where">/about, /about/<wbr>team, /berths, event pages</span></div></td><td><span class="kv"><span class="k">Clickable</span>Whole card</span><span class="kv"><span class="k">Label</span>"Show more", always visible</span><span class="kv"><span class="k">Hover</span>Cream background fills the card</span><span class="kv"><span class="k">Arrow</span>No</span></td><td><div class="prop"><p>Link-led. "Show more" opens the bio, and takes the animated underline on hover. No background change.<span class="sub-note">The card keeps its original layout, with the link close under the name and role.</span></p><figure class="shot-prop"><img src="media/proposed-13.jpg" alt="Card 13 on the live site" loading="lazy"><figcaption><span class="fig-n">Live · card 13</span></figcaption></figure></div></td><td>C · Link-led</td><td><div class="opens"><a class="open" data-env="live" data-path="/about/team"><span class="t">Team</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="num">C14</td><td><div class="thumb"><div class="img"><img src="media/card-14.jpg" alt="Menu promo card, Three, two, one" loading="lazy"></div><b>Menu promo card</b><span class="where">Mega menu and mobile menu</span></div></td><td><span class="kv"><span class="k">Clickable</span>Whole card</span><span class="kv"><span class="k">Label</span>Title only</span><span class="kv"><span class="k">Hover</span>Vignette</span><span class="kv"><span class="k">Arrow</span>No</span></td><td><div class="prop"><p>Whole card. An always-visible label with the arrow, underlined on hover; a lighter tint and slight zoom replace the vignette.<span class="sub-note">The label reads "Learn more" on every menu card, as these cards have no label field.</span></p><figure class="shot-prop"><img src="media/proposed-14.jpg" alt="Card 14 on the live site" loading="lazy"><figcaption><span class="fig-n">Live · card 14</span></figcaption></figure></div></td><td>A · Image</td><td><div class="opens"><a class="open" data-env="live" data-path="/"><span class="t">Home, open the menu</span><span class="env">Live now</span></a></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 3.2 · Card inventory, before and now</p>
+    </div>
+
+    <div class="key">
+      <h3><span class="n">3.3</span>Team and Perspective cards become link-led</h3>
+      
+      <p>Before, the hover state was shown only by a background colour switch on the card. That was a problem on sections that share that colour. In several parts of the website the background is cream, so the hover colour blended into the section; the pointer changed and the card was clickable, but nothing changed visually. <b><i>On Perspective cards, the link itself was hidden and only appeared on hover.</i></b></p>
+      <p>The link is now always visible, consistent with the other cards, and is the clear call to action on each card. On team cards, and on <b>Perspective and Experience cards</b>, the <b>"Show more"</b> and <b>"Read article"</b> link takes the same animated underline as the site's other text links on hover. The card itself stays as it looked before, without the cream background on hover.</p>
+      <div class="opens inline">
+        <a class="open" data-env="live" data-path="/events/antigua-charter-yacht-show"><span class="t">Antigua Charter Yacht Show</span><span class="env">Live now</span></a>
+        
+      </div>
+    </div>
+
+    <div class="figs">
+      <figure>
+        <div class="frame"><video src="media/cards-team-today.mp4" poster="media/cards-team-today.jpg" muted loop playsinline preload="none" aria-label="Recording: hovering over team cards before the change, on a cream section"></video></div>
+        <figcaption><span class="fig-n">Figure 3.1 · Team cards before</span>The cream hover on a cream section.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><video src="media/cards-team-proposed.mp4" poster="media/cards-team-proposed.jpg" muted loop playsinline preload="none" aria-label="Recording: the team cards now, with an always-visible Show more link"></video></div>
+        <figcaption><span class="fig-n">Figure 3.2 · Team cards now</span>An always-visible "Show more" link.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><video src="media/cards-perspective-today.mp4" poster="media/cards-perspective-today.jpg" muted loop playsinline preload="none" aria-label="Recording: hovering over Perspective cards before the change, with the link appearing only on hover"></video></div>
+        <figcaption><span class="fig-n">Figure 3.3 · Perspective cards before</span>The link appears only on hover.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><video src="media/cards-perspective-proposed.mp4" poster="media/cards-perspective-proposed.jpg" muted loop playsinline preload="none" aria-label="Recording: the Perspective cards now, with the link always visible"></video></div>
+        <figcaption><span class="fig-n">Figure 3.4 · Perspective cards now</span>The link always visible; the card unchanged.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. Type and polish -->
+  <section id="type">
+    <h2><span class="n">4</span>Typography and polish</h2>
+    <div class="prose">
+      <p>With the content in, we've tuned the type and interface details against the real copy rather than placeholder text. None of these change the look of the site; they make it easier to read and a little more precise to use. All of them are live, including the changes to T3, T4 and T5 after your Round 1 feedback. The left column shows what you saw in the Round 1 review, and the right column what is live now, with what changed in green.</p>
+    </div>
+    <div class="tbl">
+      <p class="scroll-hint">Scroll the table sideways</p>
+      <div class="table-wrap">
+        <table class="t-polish">
+          <colgroup><col class="p-item"><col class="p-before"><col class="p-now"><col class="p-status"><col class="p-open"></colgroup>
+          <thead><tr><th>Item</th><th>Round 1 creative review</th><th>Round 2 creative review</th><th>Status</th><th>Open</th></tr></thead>
+          <tbody>
+            <tr><td class="item"><span class="idx">T1</span>Line height<span class="ref">Figure 4.1</span></td><td><div class="prop"><p>Body text and larger text from 18px up at a line height of 1.4.</p><p>Tighter line height makes long body text harder to track from one line to the next, especially for low-vision readers, who are more likely to lose their place or skip a line. WCAG uses 1.5 as its reference for comfortable reading, and moving from today's tighter setting to 1.4 brings the site much closer to it, so long descriptions and articles read more easily. See <a href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html" target="_blank" rel="noopener">WCAG text spacing</a> (1.4.12) and visual presentation (1.4.8).</p><p>WCAG (Web Content Accessibility Guidelines) is the official set of accessibility guidelines that make sure a website is usable by people with disabilities, including visual impairments such as low vision and myopia.</p><figure><div class="shot"><img src="media/type-lineheight-round1.jpg" alt="Round 1: the same article text with more open line spacing" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.1 · Round 1</span>Line height</figcaption></figure></div></td><td><div class="prop"><p>Body text and larger text from 18px up at a line height of 1.4, as live.</p><p class="done-line">Approved in Round 1: kept as it is, now live.</p><figure><div class="shot"><img src="media/type-lineheight-after.jpg" alt="Round 2: the Tuthill article body at a line height of 1.4, as live now" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.1 · Round 2, live</span>Line height</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/discover/lifestyle/tuthill"><span class="t">Tuthill article</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="item"><span class="idx">T2</span>Secondary text colour<span class="ref">Figure 4.2</span></td><td><div class="prop"><p>Descriptions, dates and captions in a softer secondary colour.</p><p>Headings and calls to action take more visual prominence, so it's easier to communicate the visual hierarchy of the content and where the eye should go first.</p><p>This follows the graphic design principle of visual hierarchy through tonal contrast, where differences in tone rather than extra type sizes set the order of reading.</p><figure><div class="shot"><img src="media/type-secondary-round1.jpg" alt="Round 1: the description in the softer secondary colour" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.2 · Round 1</span>Secondary text colour</figcaption></figure></div></td><td><div class="prop"><p>Descriptions, dates and captions in the softer secondary colour, as live.</p><p class="done-line">Approved in Round 1: kept as it is, now live.</p><figure><div class="shot"><img src="media/type-secondary-after.jpg" alt="Round 2: secondary text colour, as live now" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.2 · Round 2, live</span>Secondary text colour</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/destinations"><span class="t">Destinations</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="item"><span class="idx">T3</span>Secondary button hover<span class="ref">Figure 4.3</span></td><td><div class="prop"><p>A gentle fill on hover.</p><p>They feel as responsive as the primary buttons.</p><figure><div class="shot fit"><img src="media/polish-button-round1.jpg" alt="Round 1: outlined button on hover with a soft fill" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.3 · Round 1, on hover</span>Secondary button hover</figcaption></figure></div></td><td><div class="prop"><p>A clearer fill on hover, a step stronger than in Round 1, including on the home page "Follow us" buttons.</p><p class="done-line">Changed as you asked: a stronger fill on hover, now live.</p><figure><div class="shot fit"><img src="media/polish-button-after.jpg" alt="Round 2: secondary button hover, as live now" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.3 · Round 2, live, on hover</span>Secondary button hover</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/"><span class="t">Home, "Follow us"</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="item"><span class="idx">T4</span>Accordions and yacht specifications<span class="ref">Figure 4.4</span></td><td><div class="prop"><p>A little more space under each opened heading.</p><p>The text reads as belonging to its heading rather than crowding it.</p><figure><div class="shot"><img src="media/polish-accordion-round1.jpg" alt="Round 1: more space between the heading and its text" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.4 · Round 1</span>Accordions and yacht specifications</figcaption></figure></div></td><td><div class="prop"><p>Back to how it was, with the text close under each opened heading.</p><p class="done-line">Reverted as you asked: back to the original spacing, now live.</p><figure><div class="shot"><img src="media/polish-accordion-after.jpg" alt="Round 2: accordions and yacht specifications, as live now" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.4 · Round 2, live</span>Accordions and yacht specifications</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/charter/kismet"><span class="t">Kismet</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="item"><span class="idx">T5</span>Search close button<span class="ref">Figure 4.5</span></td><td><div class="prop"><p>A round outlined close button.</p><p>Matches the site's other icon buttons, with a larger, clearer target.</p><figure><div class="shot fit"><img src="media/polish-filter-close-round1.jpg" alt="Round 1: a round outlined close button" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.5 · Round 1</span>Search close button</figcaption></figure></div></td><td><div class="prop"><p>Back to the "Close" label with a small cross, at regular weight, on every search, with the word closer to the cross.</p><p class="done-line">Reverted as you asked: the "Close" label and cross are back, now live.</p><figure><div class="shot fit"><img src="media/polish-filter-close-after.jpg" alt="Round 2: search close button, as live now" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.5 · Round 2, live</span>Search close button</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/charter/search"><span class="t">Charter search, filters</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="item"><span class="idx">T6</span>Footer icons<span class="ref">Figure 4.6</span></td><td><div class="prop"><p>Redrawn in the site's fine line weight.</p><p>The footer feels part of the same icon set.</p><figure><div class="shot fit"><img src="media/polish-footer-icons-round1.jpg" alt="Round 1: social icons in a finer line weight" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.6 · Round 1</span>Footer icons</figcaption></figure></div></td><td><div class="prop"><p>The social icons in the site's fine line weight, as live.</p><p class="done-line">Approved in Round 1: now live.</p><figure><div class="shot fit"><img src="media/polish-footer-icons-after.jpg" alt="Round 2: footer icons, as live now" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.6 · Round 2, live</span>Footer icons</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/"><span class="t">Home, footer</span><span class="env">Live now</span></a></div></td></tr>
+            <tr><td class="item"><span class="idx">T7</span>Sharper hero images<span class="ref">Figure 4.7</span></td><td><div class="prop"><p>Hero photographs are gently sharpened as they're delivered through the Sanity CDN.</p><p>Brings back detail in rails, glazing and water, with no re-uploading.</p><figure><div class="shot"><img src="media/polish-hero-sharp-round1.jpg" alt="Round 1: the same detail, sharper" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.7 · Round 1, detail</span>Sharper hero images</figcaption></figure></div></td><td><div class="prop"><p>Hero photographs gently sharpened as they're delivered through the Sanity CDN, as live.</p><p class="done-line">Noted in Round 1: no change, live as before.</p><figure><div class="shot"><img src="media/polish-hero-sharp-after.jpg" alt="Round 2: sharper hero images, as live now" loading="lazy"></div><figcaption><span class="fig-n">Figure 4.7 · Round 2, live, detail</span>Sharper hero images</figcaption></figure></div></td><td><span class="status live">Live</span></td><td><div class="opens"><a class="open" data-env="live" data-path="/charter/kismet"><span class="t">Kismet</span><span class="env">Live now</span></a></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Table 4.1 · Typography and polish, Round 1 and Round 2 creative review</p>
+    </div>
+
+  </section>
+
+  <!-- 5. Next steps -->
+  <section id="next">
+    <h2><span class="n">5</span>Next steps</h2>
+    <ol class="steps">
+      <li data-n="5.1"><div><h4>Your review of the new touches</h4><p>The eight new touches at the top of this document are coming to the preview site for you to review, with a recording of each in the meantime.</p></div></li>
+      <li data-n="5.3"><div><h4>Promoted to the live site</h4><p>Once you're happy with them, they'll be promoted to the live site, as every Round 1 change already is.</p></div></li>
+    </ol>
+  </section>
+
+
+  <footer class="doc-foot">
+    <p>Recordings and card thumbnails are taken at desktop size with real content. Card behaviour before was measured on the live site ahead of these changes.</p>
+    <p>Shoreditch Design Studio · Creative finessing · Version 3.2 · 2 December 2026</p>
+  </footer>
+</main>
+
+<script>
+// Link bases for the Open links.
+var PREVIEW_BASE = "https://176485-cecil-wright-git-fix-creative-parallax-cecil-wright.vercel.app";
+var LIVE_BASE = "https://cecilwright.vercel.app";
+
+(function () {
+  document.querySelectorAll("a.open").forEach(function (a) {
+    var base = a.getAttribute("data-env") === "proto" ? PREVIEW_BASE : LIVE_BASE;
+    a.href = base + a.getAttribute("data-path");
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var vids = Array.prototype.slice.call(document.querySelectorAll("video"));
+  vids.forEach(function (v) {
+    v.muted = true;
+    if (reduce) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
+  });
+  if (reduce) return;
+  // No autoplay attribute and preload="none", so nothing downloads until a clip is on screen.
+  if (!("IntersectionObserver" in window)) {
+    vids.forEach(function (v) { v.autoplay = true; v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    return;
+  }
+  // Play only the clips on screen, to keep the page light.
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+      else e.target.pause();
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+</script>
+
+</body>
+</html>
